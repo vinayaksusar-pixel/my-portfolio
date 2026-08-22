@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture Mastery Quiz — Vinayak Susar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f4f0e5;
+            --ink: #1d2132;
+            --muted: #686a74;
+            --line: #bab9b5;
+            --lime: #b8f33d;
+            --coral: #ef745e;
+            --sky: #a7d8e6;
+            --mono: "DM Mono", monospace;
+            --sans: "Space Grotesk", sans-serif;
+            --shadow: 6px 6px 0 rgba(29, 33, 50, .13);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Top Bar with Logo and Back Link */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(29, 33, 50, .1);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            color: var(--ink);
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border: 1px solid var(--ink);
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover { 
+            background: var(--coral);
+            color: var(--ink);
+            border-color: var(--coral);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: -.05em;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .quiz-card {
+            background: #faf7ef;
+            border: 1px solid var(--ink);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: var(--paper);
+            border: 1px solid rgba(29, 33, 50, .3);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            border-color: var(--ink);
+            background: var(--lime);
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            background: var(--lime) !important;
+            border-color: var(--ink) !important;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background: var(--coral) !important;
+            color: white !important;
+            border-color: var(--ink) !important;
+        }
+
+        .explanation-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #e6f7ff;
+            border-left: 4px solid #0366d6;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: none; 
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .explanation-box strong {
+            color: #0366d6;
+            font-family: var(--mono);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .controls {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-action {
+            background: var(--ink);
+            color: var(--paper);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--coral);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-action:hover {
+            transform: translate(-2px, -2px);
+        }
+
+        .score-board {
+            font-family: var(--mono);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .certificate-card {
+            border: 8px double var(--ink);
+            background: #ffffff;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            margin-top: 20px;
+        }
+        .cert-title {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .cert-subtitle {
+            font-family: var(--mono);
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+        .user-name {
+            font-size: 2.2rem;
+            color: var(--ink);
+            border-bottom: 2px solid var(--ink);
+            display: inline-block;
+            padding: 0 20px 5px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .cert-text {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--line);
+            font-family: var(--mono);
+            font-size: 0.8rem;
+        }
+
+        .input-name {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-family: var(--sans);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificateArea, #certificateArea * { visibility: visible; }
+            #certificateArea { position: absolute; left: 0; top: 0; width: 100%; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a class="brand" href="index.html">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 8L20 34L36 8H28L20 21L12 8H4Z" fill="url(#portfolioLogoGrad)"/>
+                <path d="M14 8L20 18L26 8H20H14Z" fill="#000000"/>
+                <defs>
+                    <linearGradient id="portfolioLogoGrad" x1="4" y1="8" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#555555"/>
+                        <stop offset="0.5" stop-color="#333333"/>
+                        <stop offset="1" stop-color="#000000"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Vinayak</span>
+        </a>
+        <a href="index.html" class="back-link">← Portfolio</a>
+    </div>
+
+    <div class="header">
+        <h1>System Architecture Quiz 🚀</h1>
+        <p>Test your knowledge of Distributed Systems & System Design</p>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+        <div class="quiz-header">
+            <span id="quizTopic">Topic: System Architecture</span>
+            <span id="questionProgress">Question 1/100</span>
+        </div>
+
+        <div class="question-text" id="questionText">Loading question...</div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="explanation-box" id="explanationBox"></div>
+
+        <div class="controls">
+            <div class="score-board">Score: <span id="scoreText">0</span></div>
+            <button class="btn-action" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question ↗</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 100 System Architecture & System Design Questions
+    const quizData = [
+        { q: "What does 'Vertical Scaling' (Scaling Up) mean?", options: ["Adding more servers to the system", "Adding more power (CPU, RAM) to an existing server", "Distributing the database across multiple clusters", "Using a Content Delivery Network"], answer: 1, explanation: "Vertical scaling means upgrading the capacity (CPU, RAM, Storage) of a single existing machine. It is limited by hardware constraints." },
+        { q: "What does 'Horizontal Scaling' (Scaling Out) mean?", options: ["Upgrading the CPU of a server", "Adding more machines/servers to a resource pool", "Moving from SQL to NoSQL", "Caching data at the edge"], answer: 1, explanation: "Horizontal scaling involves adding more servers to the existing pool, enabling virtually infinite scale." },
+        { q: "In the CAP Theorem, what does 'C' stand for?", options: ["Concurrency", "Consistency", "Capacity", "Compute"], answer: 1, explanation: "Consistency: Every read receives the most recent write or an error. All nodes see the same data at the same time." },
+        { q: "In the CAP Theorem, what does 'A' stand for?", options: ["Accessibility", "Atomicity", "Availability", "Allocation"], answer: 2, explanation: "Availability: Every request receives a non-error response, without the guarantee that it contains the most recent write." },
+        { q: "In the CAP Theorem, what does 'P' stand for?", options: ["Performance", "Processing", "Partition Tolerance", "Persistence"], answer: 2, explanation: "Partition Tolerance: The system continues to operate despite an arbitrary number of messages being dropped or delayed between nodes." },
+        { q: "According to the CAP Theorem, a distributed system can simultaneously guarantee at most how many of the three properties?", options: ["One", "Two", "Three", "None"], answer: 1, explanation: "A distributed system can only guarantee two out of the three properties (C, A, P) at any given time. Since network partitions (P) are inevitable, systems usually choose between CP and AP." },
+        { q: "What does the PACELC theorem extend?", options: ["ACID properties", "BASE properties", "The CAP Theorem", "Solid principles"], answer: 2, explanation: "PACELC extends CAP by stating: IF there is a Partition (P), trade-off Availability (A) and Consistency (C); ELSE (E), trade-off Latency (L) and Consistency (C)." },
+        { q: "What is a 'Single Point of Failure' (SPOF)?", options: ["A database with only one table", "A part of a system that, if it fails, will stop the entire system from working", "A server with a single CPU core", "A bug in the source code"], answer: 1, explanation: "A SPOF is any component whose failure takes down the entire system. Redundancy and replication are used to eliminate SPOFs." },
+        { q: "Which of the following best defines 'Throughput'?", options: ["The time it takes for a single request to complete", "The maximum memory a server can hold", "The number of requests a system can handle per unit of time", "The geographic distance between servers"], answer: 2, explanation: "Throughput measures the total volume of work processed over a specific time period (e.g., Requests Per Second - RPS)." },
+        { q: "Which of the following best defines 'Latency'?", options: ["The number of concurrent users", "The time required to complete a single transaction or request", "The amount of data transferred per second", "The number of servers in a cluster"], answer: 1, explanation: "Latency is the delay or time taken for a request to travel from the client, be processed, and return a response." },
+        { q: "What is the primary function of a Load Balancer?", options: ["To encrypt web traffic", "To distribute incoming network traffic across multiple servers", "To store session data", "To compile source code"], answer: 1, explanation: "A load balancer distributes incoming client requests across a pool of servers to ensure no single server becomes overwhelmed." },
+        { q: "What is Layer 4 Load Balancing?", options: ["Routing traffic based on HTTP headers", "Routing traffic based on IP address and TCP/UDP ports", "Routing traffic based on URL path", "Routing traffic based on user location"], answer: 1, explanation: "Layer 4 (Transport Layer) load balancing forwards traffic based strictly on network information like IP addresses and TCP/UDP ports without inspecting the payload." },
+        { q: "What is Layer 7 Load Balancing?", options: ["Routing traffic based on MAC addresses", "Routing traffic based on IP addresses", "Routing traffic based on application data like HTTP headers, cookies, or URL paths", "Hardware-only load balancing"], answer: 2, explanation: "Layer 7 (Application Layer) load balancers can inspect HTTP traffic and make intelligent routing decisions based on URL, headers, or cookies." },
+        { q: "In load balancing, what is the 'Round Robin' algorithm?", options: ["Requests are sent to the server with the least active connections", "Requests are distributed sequentially to each server in the pool", "Requests are sent to a random server", "Requests are routed based on client IP hash"], answer: 1, explanation: "Round Robin passes each new connection to the next server in line, distributing requests evenly across all servers." },
+        { q: "What problem does 'Consistent Hashing' solve in distributed systems?", options: ["Encrypting passwords safely", "Ensuring data is compressed", "Minimizing the number of keys remapped when a node is added or removed", "Detecting network partitions"], answer: 2, explanation: "Consistent Hashing maps keys to a ring. When a server is added or removed, only a small fraction of keys (K/N) need to be moved, unlike standard modulo hashing." },
+        { q: "What is an API Gateway?", options: ["A tool for formatting code", "A reverse proxy that sits between clients and microservices, handling routing, authentication, and rate limiting", "A database used for storing API keys", "A front-end JavaScript framework"], answer: 1, explanation: "An API Gateway acts as a single entry point into a microservices architecture, handling cross-cutting concerns like security, rate limiting, and routing." },
+        { q: "Which Rate Limiting algorithm adds tokens to a bucket at a fixed rate and allows a request if a token is available?", options: ["Leaky Bucket", "Fixed Window Counter", "Token Bucket", "Sliding Window Log"], answer: 2, explanation: "The Token Bucket algorithm allows bursts of traffic up to the bucket's capacity, refilling tokens at a constant rate." },
+        { q: "Which Rate Limiting algorithm processes requests at a strictly constant rate, dropping excess requests when the queue is full?", options: ["Token Bucket", "Leaky Bucket", "Consistent Hashing", "Round Robin"], answer: 1, explanation: "The Leaky Bucket algorithm smooths out bursty traffic by processing requests at a fixed, constant rate." },
+        { q: "What is the difference between a Forward Proxy and a Reverse Proxy?", options: ["A forward proxy sits in front of backend servers; a reverse proxy sits in front of clients", "A forward proxy hides the client's identity; a reverse proxy hides the server's identity", "There is no difference", "Forward proxies only cache data"], answer: 1, explanation: "A Forward Proxy acts on behalf of clients (e.g., bypassing geo-blocks), while a Reverse Proxy acts on behalf of servers (e.g., load balancers, API gateways)." },
+        { q: "What is 'Sticky Session' (Session Affinity) in load balancing?", options: ["Ensuring a user's requests are always routed to the same specific server", "Caching HTML pages in the browser", "A connection that never times out", "Encrypting cookies"], answer: 0, explanation: "Sticky Sessions route all requests belonging to a specific user session to the exact same backend server to maintain local session state." },
+        { q: "What does 'DNS Load Balancing' involve?", options: ["Configuring the DNS server to return multiple IP addresses for a single domain name", "Using hardware to route IP packets", "Encrypting DNS queries", "Caching database queries"], answer: 0, explanation: "DNS Load Balancing uses a DNS server to hand out different IP addresses for the same hostname, usually in a round-robin fashion." },
+        { q: "What is the purpose of 'Health Checks' in a load balancer?", options: ["To scan for viruses", "To regularly monitor backend servers and remove unhealthy ones from the routing pool", "To check the user's internet speed", "To validate database schemas"], answer: 1, explanation: "Health Checks ensure that load balancers only send traffic to servers that are currently up and capable of responding." },
+        { q: "What is a 'Cache Hit'?", options: ["When a server crashes", "When requested data is not found in the cache", "When requested data is successfully found in the cache", "When a cache database is deleted"], answer: 2, explanation: "A Cache Hit occurs when the data requested by an application is found in the cache memory, saving a trip to the primary database." },
+        { q: "In a 'Write-Through' cache strategy, how is data written?", options: ["Data is written to the cache and the database simultaneously", "Data is written only to the database, bypassing the cache", "Data is written to the cache, and the database is updated asynchronously later", "Data is written to disk directly"], answer: 0, explanation: "Write-Through ensures strong consistency because the cache and database are updated synchronously, though it introduces write latency." },
+        { q: "In a 'Write-Back' (Write-Behind) cache strategy, how is data written?", options: ["Data is written directly to the database", "Data is written only to the cache, and the database is updated asynchronously", "Data is written to both synchronously", "Data is never written to the database"], answer: 1, explanation: "Write-Back provides very low write latency because the application only waits for the cache. The cache asynchronously syncs with the database later." },
+        { q: "What does the 'LRU' cache eviction policy stand for?", options: ["Least Recently Used", "Least Randomly Used", "Last Requested Unit", "Lowest Redundancy Utility"], answer: 0, explanation: "LRU evicts the item that has not been accessed for the longest period of time when the cache becomes full." },
+        { q: "What does the 'LFU' cache eviction policy stand for?", options: ["Least Frequently Used", "Last Found Unit", "Lowest Frequency Update", "Least First Used"], answer: 0, explanation: "LFU tracks the frequency of access and evicts the item that has been accessed the fewest number of times." },
+        { q: "Which in-memory data store natively supports rich data structures like Lists, Sets, and Sorted Sets?", options: ["Memcached", "Redis", "Varnish", "Squid"], answer: 1, explanation: "Redis is an advanced key-value store that supports strings, hashes, lists, sets, and sorted sets, unlike Memcached which supports only strings." },
+        { q: "What is the main purpose of a Content Delivery Network (CDN)?", options: ["To run background background jobs", "To store relational data", "To cache static assets geographically closer to users to reduce latency", "To load balance database writes"], answer: 2, explanation: "CDNs use a network of edge servers around the world to cache static content (images, videos, JS, CSS) closer to the end user." },
+        { q: "What is a 'Cache Stampede' (Thundering Herd)?", options: ["When a cache is intentionally cleared", "When multiple clients simultaneously query the database because a highly-accessed cache key expires", "When the database crashes during a backup", "When cache memory is physically damaged"], answer: 1, explanation: "A Cache Stampede occurs when a popular cache key expires, causing thousands of concurrent requests to hit the primary database simultaneously." },
+        { q: "In databases, what is 'Sharding'?", options: ["Copying the entire database to a new server", "Adding more RAM to the database server", "Partitioning a database horizontally across multiple separate database nodes", "Encrypting database rows"], answer: 2, explanation: "Sharding (Horizontal Partitioning) splits a large database table into smaller, faster, and more manageable pieces distributed across multiple servers." },
+        { q: "What is the difference between Sharding and Replication?", options: ["Sharding copies data; Replication splits data", "Sharding splits data across nodes; Replication copies the exact same data to multiple nodes", "They are the exact same thing", "Sharding is for SQL; Replication is for NoSQL"], answer: 1, explanation: "Sharding divides data to increase capacity (Scale-Out). Replication copies data to increase availability, durability, and read throughput." },
+        { q: "What is 'Vertical Partitioning' in a database?", options: ["Splitting rows into different servers", "Splitting columns of a table into separate tables or servers", "Adding more indexes", "Deleting old rows"], answer: 1, explanation: "Vertical Partitioning splits a table by its columns (e.g., storing a user's large bio text in a separate table from their login credentials)." },
+        { q: "What is a major trade-off of Database Indexing?", options: ["It slows down READ queries", "It takes up no extra storage", "It speeds up READ queries but slows down WRITE/UPDATE queries", "It encrypts data, making it unreadable"], answer: 2, explanation: "While indexes drastically improve SELECT query performance, they must be updated whenever data is INSERTED or UPDATED, adding write latency and storage overhead." },
+        { q: "In a 'Leader-Follower' (Master-Slave) database architecture, how is traffic usually routed?", options: ["Writes go to the Follower, Reads go to the Leader", "Writes and Reads both go to all nodes simultaneously", "Writes go to the Leader, Reads go to the Followers (Replicas)", "The Leader handles background tasks only"], answer: 2, explanation: "The Leader handles all WRITE operations to ensure consistency, while Followers asynchronously replicate the data and handle READ queries to scale read capacity." },
+        { q: "What is a primary challenge of an 'Active-Active' (Master-Master) replication setup?", options: ["It cannot scale reads", "Conflict resolution when the same record is updated on two masters simultaneously", "It requires all servers to be in the same room", "It does not support failover"], answer: 1, explanation: "Active-Active allows writes to multiple masters, which introduces complex challenges regarding data synchronization and conflict resolution." },
+        { q: "What is 'Eventual Consistency'?", options: ["Data is always strictly consistent everywhere instantly", "If no new updates are made, eventually all accesses will return the last updated value", "Data will never be consistent", "The database occasionally deletes random data"], answer: 1, explanation: "Eventual consistency guarantees that given enough time without new writes, all replicas will converge to the same data state (favoring Availability over Consistency)." },
+        { q: "What does the 'A' in ACID stand for in database transactions?", options: ["Availability", "Atomicity", "Aggregation", "Automation"], answer: 1, explanation: "Atomicity ensures that a transaction is treated as a single, indivisible unit (All or Nothing)." },
+        { q: "What does BASE stand for in NoSQL architectures?", options: ["Basic Availability, Soft-state, Eventual consistency", "Basically Available, Soft-state, Eventual consistency", "Backup All, Save Everything", "Basic Automation, Standard Event"], answer: 1, explanation: "BASE is an alternative to ACID, favored by NoSQL databases. It prioritizes Availability and Eventual Consistency over strict immediate Consistency." },
+        { q: "Which type of NoSQL database is MongoDB?", options: ["Key-Value Store", "Graph Database", "Column-family Store", "Document Store"], answer: 3, explanation: "MongoDB is a Document Store that stores data in flexible, JSON-like documents (BSON), allowing varying structures." },
+        { q: "Which database type is highly optimized for querying complex relationships (like social networks or recommendation engines)?", options: ["Relational Database", "Key-Value Store", "Graph Database", "Time-Series Database"], answer: 2, explanation: "Graph Databases (like Neo4j) use nodes, edges, and properties to represent and deeply traverse relationships extremely fast." },
+        { q: "What is a Time-Series Database optimized for?", options: ["Storing highly relational financial data", "Handling time-stamped metrics, logs, and IoT sensor data", "Managing user sessions", "Storing large video files"], answer: 1, explanation: "Time-Series databases (like InfluxDB or Prometheus) are optimized for measuring change over time, storing massive amounts of time-stamped data points." },
+        { q: "Most traditional relational databases (like MySQL) use which data structure for indexing?", options: ["LSM-Trees", "B-Trees / B+Trees", "Hash Maps only", "Graphs"], answer: 1, explanation: "B+Trees provide excellent read performance and allow range queries, making them the standard indexing structure for RDBMS." },
+        { q: "What is an LSM-Tree (Log-Structured Merge-tree) optimized for?", options: ["Heavy Read operations", "Complex JOIN queries", "Heavy Write operations", "In-memory caching"], answer: 2, explanation: "LSM-Trees (used in Cassandra, RocksDB) buffer writes in memory and sequentially flush them to disk, providing incredibly fast write throughput." },
+        { q: "What is 'Connection Pooling'?", options: ["Combining multiple databases into one", "A cache of database connections maintained so that connections can be reused for future requests", "A method for merging tables", "Distributing network cables"], answer: 1, explanation: "Connection Pooling avoids the expensive overhead of creating a new database connection for every request by reusing existing open connections." },
+        { q: "What does 'Polyglot Persistence' mean in system design?", options: ["Translating the application into multiple languages", "Using a single massive database for everything", "Using different types of databases to solve different parts of a system's needs", "Replicating data across continents"], answer: 2, explanation: "Polyglot persistence uses the best tool for the job (e.g., PostgreSQL for transactions, Redis for caching, Neo4j for relationships) within the same overall system." },
+        { q: "In a heavily read-scaled distributed system, why is 'Denormalization' often preferred over 'Normalization'?", options: ["To save hard drive space", "To avoid expensive and slow JOIN operations by redundantly storing related data together", "To enforce strict ACID compliance", "To automatically create backups"], answer: 1, explanation: "Denormalization duplicates data to optimize read speed, avoiding the heavy CPU cost of joining multiple tables across a distributed database." },
+        { q: "What is a 'Two-Phase Commit' (2PC)?", options: ["A protocol for pushing code to Git", "A distributed algorithm to ensure all nodes commit a transaction, or all abort", "A caching strategy", "A method for hashing passwords"], answer: 1, explanation: "2PC ensures atomic distributed transactions across multiple databases. Phase 1: Prepare. Phase 2: Commit or Rollback." },
+        { q: "Which pattern is used to handle distributed transactions across Microservices without locking the databases?", options: ["Singleton Pattern", "Saga Pattern", "Proxy Pattern", "Observer Pattern"], answer: 1, explanation: "The Saga pattern breaks a transaction into local transactions. If one step fails, compensating transactions are triggered to undo the previous steps." },
+        { q: "What is a primary disadvantage of a Monolithic Architecture?", options: ["It is difficult to deploy initially", "It tightly couples all modules, making it hard to scale specific features independently", "It requires a Service Mesh", "It cannot use a database"], answer: 1, explanation: "In a monolith, all components are bundled together. You cannot independently scale, deploy, or change the technology stack of a single module." },
+        { q: "What is the role of 'Service Discovery' (e.g., Consul, Eureka) in Microservices?", options: ["To find vulnerabilities in code", "To keep track of the dynamic IP addresses and ports of microservices instances", "To translate code languages", "To manage database schemas"], answer: 1, explanation: "Because microservices dynamically scale up and down, Service Discovery acts as a registry so services can locate and communicate with each other." },
+        { q: "Which distributed pattern stops requests to a failing service to prevent cascading failures?", options: ["Circuit Breaker Pattern", "Factory Pattern", "Strangler Fig Pattern", "Sidecar Pattern"], answer: 0, explanation: "The Circuit Breaker detects failures and 'trips' (opens), immediately returning an error rather than waiting for timeouts, giving the failing service time to recover." },
+        { q: "What does the 'Bulkhead Pattern' achieve?", options: ["It merges microservices into a monolith", "It isolates elements of an application into pools so that if one fails, the others continue to function", "It compresses HTTP traffic", "It handles password encryption"], answer: 1, explanation: "Named after ship bulkheads, it partitions resources (like connection pools) so that a failure in one service doesn't drain resources from the entire system." },
+        { q: "Which pattern is used to safely and incrementally migrate a legacy Monolith to Microservices?", options: ["Sidecar Pattern", "Circuit Breaker Pattern", "Strangler Fig Pattern", "Event Sourcing"], answer: 2, explanation: "The Strangler Fig pattern places an API Gateway in front, gradually routing specific endpoints to new microservices while the legacy monolith shrinks over time." },
+        { q: "What is the 'Sidecar Pattern' commonly used for in a Service Mesh?", options: ["Storing databases", "Running application core business logic", "Deploying a proxy alongside the service container to handle network communication, mTLS, and observability", "Generating UI components"], answer: 2, explanation: "A Sidecar (like Envoy in Istio) is attached to each microservice pod to handle all network traffic, abstracting away security and routing from the application code." },
+        { q: "What protocol does gRPC primarily use for transport?", options: ["HTTP/1.1", "TCP natively without HTTP", "HTTP/2", "UDP"], answer: 2, explanation: "gRPC is built on HTTP/2, which allows for multiplexing, server push, and header compression, making it highly performant." },
+        { q: "What is Protocol Buffers (Protobuf)?", options: ["A messaging queue like Kafka", "A binary serialization format developed by Google used heavily in gRPC", "A REST API testing tool", "A database index"], answer: 1, explanation: "Protobuf is a language-neutral, platform-neutral extensible mechanism for serializing structured data, much smaller and faster than JSON." },
+        { q: "When should you use WebSockets instead of standard REST HTTP?", options: ["When fetching a static HTML page", "For real-time, bi-directional, persistent communication like chat apps or live gaming", "When saving a user profile", "For uploading large files in batches"], answer: 1, explanation: "WebSockets provide a persistent, full-duplex TCP connection, allowing the server to push data to the client instantly without polling." },
+        { q: "What is a major advantage of GraphQL over REST?", options: ["It uses UDP", "It prevents 'Over-fetching' and 'Under-fetching' by letting the client specify exactly the data it needs", "It does not require a server", "It natively caches all requests in the browser"], answer: 1, explanation: "GraphQL exposes a single endpoint and allows clients to query a graph of data, returning exactly the fields requested and nothing more." },
+        { q: "How does Apache Kafka differ from traditional Message Queues like RabbitMQ?", options: ["Kafka deletes messages immediately after reading", "Kafka only works with Java", "Kafka acts as a distributed append-only commit log, persisting messages for a set time even after they are read", "RabbitMQ is strictly for Big Data analytics"], answer: 2, explanation: "Kafka persists events in a log structure. Multiple consumer groups can read the same events independently by tracking their own offset." },
+        { q: "What does 'Idempotency' mean in the context of APIs?", options: ["The API requires an API key", "Making multiple identical requests has the same effect as making a single request", "The API responds in under 100ms", "The API generates a new ID every time"], answer: 1, explanation: "An idempotent operation (like HTTP PUT or DELETE) can be safely retried multiple times without causing unintended side effects (like charging a credit card twice)." },
+        { q: "What are tools like Jaeger and Zipkin used for?", options: ["Database caching", "Distributed Tracing to track a request's path across multiple microservices", "Load Balancing", "Container orchestration"], answer: 1, explanation: "Distributed Tracing helps visualize the flow of a request across a microservices architecture, crucial for debugging latency and failures." },
+        { q: "What is a 'Correlation ID'?", options: ["A primary key in a database", "A unique identifier attached to a request as it flows through multiple microservices to trace its path", "A token used for user login", "A cryptographic hash"], answer: 1, explanation: "A Correlation ID is passed in HTTP headers between services, allowing logs from different servers to be stitched together for a single transaction." },
+        { q: "What is the 'Event Sourcing' pattern?", options: ["Deleting data to save space", "Storing the state of a system as a sequence of state-changing events, rather than just the current state", "Using webhooks to trigger events", "A way to route DNS traffic"], answer: 1, explanation: "In Event Sourcing, every change is stored as an immutable event (e.g., 'Item Added', 'Address Changed'). Current state is derived by replaying these events." },
+        { q: "What does CQRS stand for?", options: ["Consistent Query Reliability Service", "Command Query Responsibility Segregation", "Container Quality Resource Scaling", "Cache Query Routing System"], answer: 1, explanation: "CQRS is an architectural pattern that separates the models used to update data (Commands) from the models used to read data (Queries)." },
+        { q: "In reactive systems, what is 'Backpressure'?", options: ["Increasing network bandwidth", "A mechanism where a struggling consumer signals the producer to slow down the data emission rate", "A database locking error", "Compressing HTTP responses"], answer: 1, explanation: "Backpressure prevents a fast producer from overwhelming a slow consumer by providing feedback to pause or slow down data delivery." },
+        { q: "What is a 'Dead Letter Queue' (DLQ)?", options: ["A queue that holds messages that could not be processed successfully after multiple retries", "A queue for expired user sessions", "A queue that routes traffic to dead servers", "A log of deleted database rows"], answer: 0, explanation: "A DLQ is a secondary queue used to isolate unprocessable messages for debugging, ensuring they don't block the main processing queue." },
+        { q: "What is a Webhook?", options: ["A type of database index", "A user-defined HTTP callback that pushes real-time data to another application when an event occurs", "A CSS framework", "A load balancer algorithm"], answer: 1, explanation: "Webhooks reverse the typical API model: instead of polling for data, a server sends an HTTP POST payload to a specified URL as soon as an event happens." },
+        { q: "What is the 'Split-Brain' problem in distributed databases?", options: ["When a server runs out of memory", "When a network partition causes two parts of a cluster to both think they are the leader, leading to conflicting writes", "When a developer pushes broken code", "When a cache evicts the wrong data"], answer: 1, explanation: "Split-Brain happens during a network partition. Without a proper quorum, both sides elect a leader, diverging the data state." },
+        { q: "What is a 'Quorum' in distributed systems?", options: ["A type of message queue", "The minimum number of nodes that must agree for a distributed operation (like a write) to be considered successful", "A database query language", "A load balancing strategy"], answer: 1, explanation: "A Quorum (usually majority: N/2 + 1) ensures consistency by requiring overlap between read and write nodes, preventing Split-Brain." },
+        { q: "What are Paxos and Raft?", options: ["Caching algorithms", "Consensus algorithms used to ensure a cluster of nodes agrees on the same state/log", "Encryption standards", "Load balancing techniques"], answer: 1, explanation: "Paxos and Raft are foundational consensus protocols used in distributed systems (like ZooKeeper or etcd) to safely replicate state machines." },
+        { q: "What problem do 'Vector Clocks' or 'Logical Clocks' solve?", options: ["Synchronizing physical hardware clocks", "Determining the partial ordering and causality of events in a distributed system without relying on physical time", "Scheduling background tasks", "Measuring CPU latency"], answer: 1, explanation: "Because physical clocks across servers drift (NTP isn't perfectly accurate), Logical/Vector clocks use counters to track the 'happens-before' relationship of events." },
+        { q: "How does a 'Gossip Protocol' work?", options: ["A central server broadcasts to all nodes simultaneously", "Nodes periodically exchange state information with a few random peers, eventually spreading the data globally", "It routes traffic through an API gateway", "It drops packets to save bandwidth"], answer: 1, explanation: "Like a viral rumor, Gossip protocols (used in Cassandra) disseminate information efficiently across large clusters without needing a central coordinator." },
+        { q: "What is the 'Redlock' algorithm used for?", options: ["Sorting lists", "Implementing Distributed Locks safely using multiple independent Redis instances", "Load balancing HTTP traffic", "Compressing video streams"], answer: 1, explanation: "Redlock ensures that a distributed lock is acquired safely, preventing two microservices from mutating the same shared resource concurrently." },
+        { q: "What is a 'Bloom Filter'?", options: ["A tool for blurring images", "A space-efficient probabilistic data structure that tests whether an element is a member of a set", "A firewall rule", "An SQL JOIN type"], answer: 1, explanation: "Bloom Filters quickly check for existence. They guarantee 'definitely not in set', but may return 'possibly in set' (False Positives are possible, False Negatives are not)." },
+        { q: "Which probabilistic data structure is used to estimate the frequency of events (e.g., counting website visitors) using very little memory?", options: ["Bloom Filter", "Count-Min Sketch", "B-Tree", "Segment Tree"], answer: 1, explanation: "Count-Min Sketch serves as a frequency table of events in a stream of data. It can overestimate, but never underestimate the count." },
+        { q: "Which probabilistic data structure is used to estimate the 'cardinality' (number of unique elements) of a massive dataset?", options: ["HyperLogLog", "Bloom Filter", "Consistent Hash Ring", "Trie"], answer: 0, explanation: "HyperLogLog estimates the number of distinct elements (like unique IP addresses) using a tiny fraction of the memory required for a standard Set." },
+        { q: "What is the purpose of a 'Heartbeat' in a distributed system?", options: ["To measure CPU temperature", "A periodic signal sent by a node to indicate that it is still alive and operational", "To sync database schemas", "To generate SSL certificates"], answer: 1, explanation: "Heartbeats are used by cluster managers or load balancers to detect node failures and trigger failover protocols." },
+        { q: "What is a key benefit of a 'Stateless' architecture over a 'Stateful' one?", options: ["It requires zero databases", "It is trivially easy to horizontally scale because any server can handle any request", "It inherently provides strong consistency", "It consumes no memory"], answer: 1, explanation: "Stateless applications store session/client state externally (e.g., in Redis). Thus, load balancers can route requests to any server at random." },
+        { q: "What is 'Long-Tail Latency' (e.g., the 99th percentile or P99)?", options: ["The average time taken for all requests", "The latency experienced by the slowest 1% of requests", "The time it takes to boot a server", "The latency of the fastest request"], answer: 1, explanation: "P99 latency means 99% of requests are faster than this value. Optimizing long-tail latency is crucial for maintaining a good user experience at scale." },
+        { q: "In Serverless computing (like AWS Lambda), what is a 'Cold Start'?", options: ["When a server literally freezes", "The delay experienced when a serverless function is invoked after being idle, as the cloud provider must provision a new container", "A DNS routing error", "The time taken to write to a cold storage disk"], answer: 1, explanation: "If a Lambda function hasn't been used recently, the provider spins down its container. The next invocation experiences a 'cold start' penalty." },
+        { q: "In big data, what are the two main phases of 'MapReduce'?", options: ["Map: Filter and sort data. Reduce: Perform a summary operation", "Map: Display a UI. Reduce: Compress images", "Map: Store data. Reduce: Delete data", "Map: Create a graph. Reduce: Find shortest path"], answer: 0, explanation: "MapReduce processes massive datasets in parallel. Map processes blocks of data into key-value pairs; Reduce aggregates those pairs into a final result." },
+        { q: "How does the Hadoop Distributed File System (HDFS) achieve fault tolerance?", options: ["By encrypting data", "By storing data in RAM only", "By splitting large files into blocks and replicating them across multiple physical data nodes", "By using a single massively durable disk"], answer: 2, explanation: "HDFS handles hardware failure by automatically duplicating blocks of data (default replication factor of 3) across different machines/racks." },
+        { q: "What is the purpose of the Snowflake ID generator (originating from Twitter)?", options: ["To generate secure passwords", "To generate roughly time-ordered, 64-bit unique IDs in a highly distributed system without coordination", "To generate random names", "To compress HTML"], answer: 1, explanation: "Snowflake IDs combine a timestamp, a machine ID, and a sequence number to generate completely unique, sortable IDs at massive scale." },
+        { q: "Which of the following is a primary use case for Apache ZooKeeper?", options: ["Hosting static websites", "Storing video files", "Managing configuration, naming, and providing distributed synchronization/locks", "Running ML models"], answer: 2, explanation: "ZooKeeper is a centralized service used heavily by Kafka and Hadoop for maintaining configuration information and providing distributed coordination." },
+        { q: "In the Raft consensus algorithm, what happens if the Leader crashes?", options: ["The cluster permanently shuts down", "A new election term is initiated, and followers vote for a new Leader", "The database is formatted", "All nodes become leaders (Split-Brain)"], answer: 1, explanation: "Raft ensures high availability by detecting the loss of a leader heartbeat and automatically electing a new leader through a majority vote." },
+        { q: "What is a 'Geohash' commonly used for in system design?", options: ["Encrypting user locations", "Compressing images", "Encoding 2D geographic coordinates (Lat/Long) into a short string to efficiently query nearby locations", "Routing network packets"], answer: 2, explanation: "Geohashing divides the Earth into a grid. Points in the same bounding box share the same prefix, making 'find nearest drivers' queries very fast." },
+        { q: "Which spatial data structure recursively subdivides 2D space into four quadrants to index locations (e.g., used in Uber/Yelp)?", options: ["B-Tree", "Quadtree", "LSM-Tree", "Trie"], answer: 1, explanation: "A Quadtree partitions a two-dimensional space by recursively subdividing it into four quadrants, making spatial range queries highly efficient." },
+        { q: "What does SLA stand for?", options: ["Service Level Agreement", "System Latency Average", "Server Load Algorithm", "Software Lifecycle Automation"], answer: 0, explanation: "An SLA is a legal agreement between a service provider and a customer guaranteeing a specific level of availability (e.g., 99.99% uptime)." },
+        { q: "What is a 'Blue-Green Deployment'?", options: ["A frontend theme toggle", "A deployment strategy that routes traffic instantly from an old production environment (Blue) to a new identical staging environment (Green)", "Deploying only on weekends", "Using AWS and Azure together"], answer: 1, explanation: "Blue-Green deployments eliminate downtime. Once Green is tested and ready, the router flips traffic from Blue to Green. If Green fails, you flip right back." },
+        { q: "What is a 'Canary Release'?", options: ["Releasing code that deliberately crashes", "Gradually rolling out a new feature to a small subset of users (e.g., 5%) before deploying it to everyone", "Deploying changes to the database only", "Testing code on a local machine"], answer: 1, explanation: "Named after the 'canary in a coal mine', it allows teams to monitor error rates on a small percentage of live traffic before a full rollout." },
+        { q: "What are the three parts of a JWT (JSON Web Token)?", options: ["Header, Payload, Signature", "Username, Password, Salt", "Token, Secret, ID", "Request, Response, Callback"], answer: 0, explanation: "A JWT consists of a Base64Url encoded Header, Payload (claims), and a cryptographically hashed Signature to verify authenticity." },
+        { q: "What is OAuth 2.0 primarily used for?", options: ["Password hashing", "Delegated Authorization (allowing a third-party app to access user data without exposing their password)", "Network routing", "Database replication"], answer: 1, explanation: "OAuth 2.0 allows you to grant apps access to your resources (like 'Sign in with Google') using Access Tokens instead of handing over your password." },
+        { q: "What does mTLS (Mutual TLS) achieve in a Microservices architecture (Service Mesh)?", options: ["It encrypts the database", "It requires both the client and the server to authenticate each other using certificates before communicating", "It prevents DDOS attacks", "It translates JSON to XML"], answer: 1, explanation: "In standard TLS, only the client verifies the server. mTLS (often handled by a sidecar proxy) ensures zero-trust security by verifying both ends." },
+        { q: "What is the goal of 'Chaos Engineering' (e.g., Netflix's Chaos Monkey)?", options: ["To maliciously hack competitors", "To purposefully inject failures into a production system to test and improve its resilience and fault tolerance", "To write messy code", "To randomly delete user data"], answer: 1, explanation: "Chaos Engineering proves that a distributed system can withstand unexpected failures (like server crashes or network latency) by actively causing them." },
+        { q: "What is 'Dark Launching'?", options: ["Deploying features hidden behind feature flags so they can be tested in production without users seeing them", "Shutting down servers at night to save power", "Using dark mode UI", "Deploying code without version control"], answer: 0, explanation: "Dark launching decouples deployment from release. Code is deployed to production but kept dormant using Feature Toggles until the business is ready to 'turn it on'." },
+        { q: "What does SSO (Single Sign-On) allow a user to do?", options: ["Sign in using only a username", "Log into multiple independent software systems using a single set of credentials", "Bypass 2-Factor Authentication", "Stay logged in forever"], answer: 1, explanation: "SSO (using protocols like SAML or OIDC) improves UX and security by letting users authenticate once through an Identity Provider (IdP) to access many apps." },
+        { q: "What does a Horizontal Pod Autoscaler (HPA) do in Kubernetes?", options: ["It adds more RAM to a node", "It automatically scales the number of pod replicas up or down based on observed CPU/Memory utilization or custom metrics", "It schedules backups", "It balances network traffic globally"], answer: 1, explanation: "HPA enables automatic horizontal scaling. If traffic spikes, HPA spins up more containers (pods). When traffic drops, it scales them down to save costs." }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        if (!quizData || quizData.length === 0) return;
+
+        const currentQ = quizData[currentIndex];
+
+        document.getElementById('questionProgress').innerText = `Question ${currentIndex + 1}/${quizData.length}`;
+        document.getElementById('questionText').innerText = currentQ.q;
+        
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('explanationBox').style.display = 'none';
+
+        const optionsGrid = document.getElementById('optionsGrid');
+        optionsGrid.innerHTML = '';
+
+        currentQ.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span>${String.fromCharCode(65 + index)}. ${opt}</span>`;
+            btn.onclick = () => checkAnswer(index, currentQ.answer, btn);
+            optionsGrid.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected, correct, selectedBtn) {
+        const allButtons = document.querySelectorAll('.option-btn');
+        
+        allButtons.forEach((btn, idx) => {
+            btn.disabled = true; 
+            if(idx === correct) {
+                btn.classList.add('correct'); 
+            }
+        });
+
+        if (selected === correct) {
+            score += 10;
+            document.getElementById('scoreText').innerText = score;
+        } else {
+            selectedBtn.classList.add('wrong');
+        }
+
+        const currentQ = quizData[currentIndex];
+        const expBox = document.getElementById('explanationBox');
+        expBox.innerHTML = `<strong>💡 Explanation:</strong> ${currentQ.explanation}`;
+        expBox.style.display = 'block';
+
+        document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentIndex < quizData.length - 1) {
+            currentIndex++;
+            loadQuestion();
+        } else {
+            showScoreScreen();
+        }
+    }
+
+    function showScoreScreen() {
+        document.getElementById('quizCard').innerHTML = `
+            <div style="text-align:center; padding: 20px 10px;">
+                <h2 style="font-size: 2rem; margin-bottom: 10px;">🎉 System Design Quiz Completed!</h2>
+                <p style="font-family:var(--mono); font-size: 1.1rem; color: var(--muted); margin-bottom: 20px;">
+                    Your Final Score: <strong style="color: var(--ink); font-size: 1.5rem;">${score} / ${quizData.length * 10}</strong>
+                </p>
+                
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;">Enter your name to generate Certificate:</p>
+                    <input type="text" id="userNameInput" class="input-name" placeholder="Your Full Name" />
+                    <br/>
+                    <button class="btn-action" onclick="generateCertificate()" style="font-size: 0.9rem; padding: 10px 20px;">🎓 Get Certificate</button>
+                </div>
+
+                <button class="btn-action" onclick="restartQuiz()" style="font-size: 0.8rem; padding: 8px 16px; background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;">Try Again ↺</button>
+            </div>
+        `;
+    }
+
+    function generateCertificate() {
+        const userName = document.getElementById('userNameInput').value.trim() || "System Architect";
+        const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const percentage = ((score / (quizData.length * 10)) * 100).toFixed(0);
+
+        document.getElementById('quizCard').innerHTML = `
+            <div id="certificateArea" class="certificate-card">
+                <div class="cert-title">Certificate of Completion</div>
+                <div class="cert-subtitle">SYSTEM ARCHITECTURE & DESIGN MASTERY QUIZ</div>
+                
+                <p style="margin-top: 15px; color: var(--muted);">This is proudly presented to</p>
+                <div class="user-name">${userName}</div>
+                
+                <p class="cert-text">
+                    For successfully completing the comprehensive 100-Question System Design Assessment with a total score of 
+                    <strong>${score} points (${percentage}%)</strong>.
+                </p>
+
+                <div class="cert-footer">
+                    <div>
+                        <strong>Date:</strong> ${today}
+                    </div>
+                    <div>
+                        <strong style="font-size: 1.1rem;">Vinayak Susar</strong><br/>
+                        <span style="color: var(--muted); font-size: 0.75rem;">Platform Author</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print" style="text-align: center; margin-top: 25px; display: flex; gap: 10px; justify-content: center;">
+                <button class="btn-action" onclick="window.print()">🖨️ Print / Save PDF</button>
+                <button class="btn-action" onclick="restartQuiz()" style="background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;">Restart Quiz ↺</button>
+            </div>
+        `;
+    }
+
+    function restartQuiz() {
+        currentIndex = 0;
+        score = 0;
+        document.getElementById('scoreText').innerText = score;
+        
+        document.getElementById('quizCard').innerHTML = `
+            <div class="quiz-header">
+                <span id="quizTopic">Topic: System Architecture</span>
+                <span id="questionProgress"></span>
+            </div>
+            <div class="question-text" id="questionText">Loading question...</div>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="explanation-box" id="explanationBox"></div>
+            <div class="controls">
+                <div class="score-board">Score: <span id="scoreText">0</span></div>
+                <button class="btn-action" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question ↗</button>
+            </div>
+        `;
+        loadQuestion();
+    }
+
+    // Start Quiz
+    window.onload = function() {
+        loadQuestion();
+    };
+</script>
+
+</body>
+</html>

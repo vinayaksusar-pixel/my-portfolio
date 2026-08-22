@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Sprint - Vinayak Susar</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --paper: #f4f0e5;
+            --ink: #1d2132;
+            --muted: #686a74;
+            --coral: #ef745e;
+            --lime: #b8f33d;
+            --card: #faf7ef;
+            --sans: "Space Grotesk", sans-serif;
+            --mono: "DM Mono", monospace;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            margin: 0;
+            padding: clamp(2rem, 5vw, 5rem);
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .container { grid-template-columns: 1fr 1fr; }
+        }
+
+        .header { grid-column: 1 / -1; margin-bottom: 1rem; }
+        .header h1 { font-size: 2.5rem; margin: 0 0 0.5rem; letter-spacing: -0.05em; }
+        .header p { color: var(--muted); margin: 0; line-height: 1.5; }
+        .eyebrow { color: var(--coral); font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(29, 33, 50, 0.22);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 6px 6px 0 rgba(29, 33, 50, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 rgba(239, 116, 94, 0.4); }
+
+        .card h2 { margin: 0 0 1.5rem; font-size: 1.5rem; border-bottom: 1px dashed var(--muted); padding-bottom: 0.5rem;}
+
+        /* Timer Styles */
+        .timer-display {
+            font-size: 4.5rem;
+            font-weight: 700;
+            font-family: var(--mono);
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--coral);
+            transition: color 0.3s ease;
+        }
+        
+        .controls { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+        
+        .btn {
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--ink);
+            background: transparent;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+            color: var(--ink);
+        }
+        .btn:hover { background: var(--lime); transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+        .btn-primary { background: var(--ink); color: var(--paper); }
+        .btn-primary:hover { background: var(--coral); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+
+        /* Task Queue Styles */
+        .input-group { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+        input[type="text"] {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--muted);
+            border-radius: 0.5rem;
+            font-family: var(--sans);
+            background: transparent;
+        }
+        input[type="text"]:focus { outline: 2px solid var(--coral); }
+        
+        ul { list-style: none; padding: 0; margin: 0 0 1.5rem 0; min-height: 120px; }
+        li {
+            padding: 0.75rem;
+            border-bottom: 1px dashed var(--muted);
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .task-index { color: var(--coral); }
+        .empty-msg { color: var(--muted); font-style: italic; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <span class="eyebrow">01 / Productivity</span>
+            <h1>Study Sprint</h1>
+            <p>A focused study timer combined with a Queue-based task manager.</p>
+        </div>
+
+        <!-- Timer Section -->
+        <div class="card">
+            <h2>Pomodoro Timer</h2>
+            <div class="timer-display" id="time-display">25:00</div>
+            <div class="controls">
+                <button class="btn btn-primary" id="start-btn">Start</button>
+                <button class="btn" id="pause-btn">Pause</button>
+                <button class="btn" id="reset-btn">Reset</button>
+                <button class="btn" id="mode-btn">Break Mode</button>
+            </div>
+        </div>
+
+        <!-- Task Queue Section -->
+        <div class="card">
+            <h2>Task Queue </h2>
+            <div class="input-group">
+                <input type="text" id="task-input" placeholder="Enter a topic (e.g., C++, DBMS)...">
+                <button class="btn btn-primary" id="add-btn">Enqueue</button>
+            </div>
+            <ul id="task-list">
+                <li class="empty-msg">Queue is empty. Add a task to begin.</li>
+            </ul>
+            <button class="btn" id="complete-btn" style="width: 100%; border-style: dashed;">Dequeue (Complete Next Task)</button>
+        </div>
+    </div>
+
+    <script>
+        // === TIMER LOGIC ===
+        let timeLeft = 25 * 60;
+        let timerId = null;
+        let isFocusMode = true;
+
+        const timeDisplay = document.getElementById('time-display');
+        const startBtn = document.getElementById('start-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const modeBtn = document.getElementById('mode-btn');
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const seconds = (timeLeft % 60).toString().padStart(2, '0');
+            timeDisplay.textContent = `${minutes}:${seconds}`;
+        }
+
+        function logSession(type, title) {
+            let logs = JSON.parse(localStorage.getItem('study_logs')) || [];
+            logs.unshift({
+                id: 'S' + Math.floor(100 + Math.random() * 900),
+                topic: title,
+                status: 'Completed'
+            });
+            localStorage.setItem('study_logs', JSON.stringify(logs));
+        }
+
+        function startTimer() {
+            if (timerId) return;
+            timerId = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateDisplay();
+                } else {
+                    clearInterval(timerId);
+                    timerId = null;
+                    if (isFocusMode) {
+                        logSession('timer', '25m Focus Session');
+                        alert("Focus session complete! Saved to Data Garden.");
+                    } else {
+                        alert("Break over! Ready to focus?");
+                    }
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerId);
+            timerId = null;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timeLeft = isFocusMode ? 25 * 60 : 5 * 60;
+            updateDisplay();
+        }
+
+        function toggleMode() {
+            isFocusMode = !isFocusMode;
+            modeBtn.textContent = isFocusMode ? "Focus Mode" : "Break Mode";
+            timeDisplay.style.color = isFocusMode ? "var(--coral)" : "var(--lime)";
+            resetTimer();
+        }
+
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+        modeBtn.addEventListener('click', toggleMode);
+
+        // === QUEUE LOGIC ===
+        const taskQueue = [];
+        const taskInput = document.getElementById('task-input');
+        const addBtn = document.getElementById('add-btn');
+        const taskList = document.getElementById('task-list');
+        const completeBtn = document.getElementById('complete-btn');
+
+        function renderQueue() {
+            taskList.innerHTML = ''; 
+            if (taskQueue.length === 0) {
+                taskList.innerHTML = '<li class="empty-msg">Queue is empty. Add a task to begin.</li>';
+                return;
+            }
+            taskQueue.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="task-index">[${index}]</span> ${task}`;
+                taskList.appendChild(li);
+            });
+        }
+
+        function addTask() {
+            const text = taskInput.value.trim();
+            if (text) {
+                taskQueue.push(text);
+                taskInput.value = '';
+                renderQueue();
+            }
+        }
+
+        function completeTask() {
+            if (taskQueue.length > 0) {
+                const completed = taskQueue.shift();
+                logSession('task', completed);
+                alert(`Task Completed: ${completed}\nLogged to Data Garden!`);
+                renderQueue();
+            } else {
+                alert("The queue is empty. Nothing to complete.");
+            }
+        }
+
+        addBtn.addEventListener('click', addTask);
+        completeBtn.addEventListener('click', completeTask);
+        taskInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTask();
+        });
+
+        updateDisplay();
+    </script>
+</body>
+</html>

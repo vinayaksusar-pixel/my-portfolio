@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinayak Prakash Susar - Professional Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-dark: #000000;
+            --text-regular: #222222;
+            --text-muted: #333333;
+            --font-serif: 'Lora', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-regular);
+            line-height: 1.4; /* Balanced line-height */
+            padding: 15px;
+            font-family: var(--font-sans);
+            font-size: 13.5px; /* Balanced font size */
+        }
+
+        .resume-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 10px 25px; 
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 18px; 
+        }
+
+        header h1 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px; 
+            font-size: 0.9rem; 
+            color: var(--text-dark);
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .contact-info a {
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* SECTION STYLING */
+        section {
+            margin-bottom: 18px; 
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            border-bottom: 1.5px solid var(--text-dark);
+            padding-bottom: 2px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            font-size: 0.9rem; 
+            color: var(--text-regular);
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        /* SKILLS LIST */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 6px;
+        }
+
+        .skill-item {
+            font-size: 0.9rem;
+            color: var(--text-regular);
+        }
+
+        .skill-item strong {
+            color: var(--text-dark);
+        }
+
+        /* PROJECTS & EXPERIENCE */
+        .item-block {
+            margin-bottom: 12px; 
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 3px;
+        }
+
+        .item-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-top: 3px;
+        }
+
+        li {
+            font-size: 0.88rem; 
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            line-height: 1.4;
+            text-align: justify;
+        }
+
+        /* EDUCATION TABLE */
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+        }
+
+        .edu-table th, .edu-table td {
+            padding: 6px 8px; 
+            text-align: left;
+            border-bottom: 1px solid #dddddd;
+            font-size: 0.88rem;
+        }
+
+        .edu-table th {
+            color: var(--text-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            background-color: #f9f9f9;
+        }
+
+        .edu-table td {
+            color: var(--text-regular);
+            font-weight: 500;
+        }
+
+        /* PRINT MEDIA QUERY FOR PERFECT 1 PAGE FIT */
+        @media print {
+            @page { margin: 12mm 10mm; } 
+            body {
+                background: white;
+                padding: 0;
+                font-size: 11.5px; /* Slightly reduced for perfect fit */
+                line-height: 1.35;
+            }
+            .resume-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            header h1 { font-size: 1.8rem; margin-bottom: 4px; }
+            .section-title { font-size: 0.95rem; margin-bottom: 8px; }
+            .item-block { margin-bottom: 10px; }
+            section { margin-bottom: 15px; }
+            li, p, .skill-item, .edu-table th, .edu-table td { font-size: 11px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- HEADER -->
+        <header>
+            <h1>Vinayak Susar</h1>
+            <div class="contact-info">
+                <span>📍 Pune, India</span>
+                <span>✉️ <a href="mailto:susarvinayak@gmail.com">susarvinayak@gmail.com</a></span>
+                <span>📱 +91 85305 92065</span>
+                <span>🔗 <a href="https://linkedin.com/in/vinayaksusar" target="_blank">in/vinayaksusar</a></span>
+                <span>🌐 <a href="https://vinayaksusar.com" target="_blank">vinayaksusar.com</a></span>
+            </div>
+        </header>
+
+        <!-- CAREER OBJECTIVE -->
+        <section>
+            <div class="section-title">Summary</div>
+            <p>Passionate and detail-oriented <strong>BSc Computer Science</strong> student with a strong foundation in <strong>C++, Data Structures, DBMS, and Web Development</strong>. Proven track record in building scalable web applications, generative AI prompt engineering, and UI/UX optimization. Seeking a challenging software development role/internship to leverage technical skills in a growth-oriented organization.</p>
+        </section>
+
+        <!-- TECHNICAL SKILLS -->
+        <section>
+            <div class="section-title">Technical Skills</div>
+            <div class="skills-grid">
+                <div class="skill-item"><strong>Languages:</strong> C++, SQL, HTML5, CSS3, JavaScript (ES6+)</div>
+                <div class="skill-item"><strong>Core CS:</strong> Data Structures & Algorithms, RDBMS, OOPs</div>
+                <div class="skill-item"><strong>Web Dev:</strong> Responsive Design, Flexbox/Grid, DOM, UI/UX</div>
+                <div class="skill-item"><strong>Tools & AI:</strong> Git, GitHub, VS Code, Chart.js, Prompt Engineering</div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section>
+            <div class="section-title">Key Projects</div>
+
+            <div class="item-block">
+                <div class="item-header">
+                    <span class="item-title">Vinayak Group Enterprise Ecosystem (Main Portfolio)</span>
+                </div>
+                <ul>
+                    <li>Designed and engineered a centralized, multi-tier corporate Web Portal connecting diverse business divisions (Retail, PropTech, Healthcare, EdTech) through a single dashboard.</li>
+                    <li>Built customized brand themes, modern SVG logos, and adaptive Navigation Bars for seamless cross-platform user experience.</li>
+                    <li>Ensured 100% mobile responsiveness and cross-browser compatibility using modern CSS Flexbox and Grid layouts.</li>
+                    <li>Integrated interactive modal pop-ups, custom scroll animations, and dynamic DOM routing logic across all enterprise sub-domains.</li>
+                </ul>
+            </div>
+
+            <div class="item-block">
+                <div class="item-header">
+                    <span class="item-title">Steel Manufacturing ERP System</span>
+                </div>
+                <ul>
+                    <li>Architected an Enterprise Resource Planning (ERP) software model for real-time steel manufacturing inventory and supply chain tracking.</li>
+                    <li>Implemented Data Structures (Linked Lists & Hash Maps) for efficient raw material stock management and contract workflows.</li>
+                    <li>Integrated relational database structures to maintain structured records of client orders, vendor transactions, and billing.</li>
+                    <li>Optimized algorithm performance for fast data retrieval, error handling, and memory management.</li>
+                </ul>
+            </div>
+
+            <div class="item-block">
+                <div class="item-header">
+                    <span class="item-title">Vinayak HealthTech Application</span>
+                </div>
+                <ul>
+                    <li>Built an advanced Healthcare Portal allowing patients to explore specialized medical departments and book online appointments.</li>
+                    <li>Integrated a live animated updates news ticker bar locked at the hero section for emergency announcements and medical camps.</li>
+                    <li>Implemented an automated Client-Side PDF Generation engine to instantly output downloadable appointment passes.</li>
+                    <li>Designed clean pop-up form modals with input validation for patient contact info, preferred doctor, and booking dates.</li>
+                </ul>
+            </div>
+
+            <div class="item-block">
+                <div class="item-header">
+                    <span class="item-title">Vinayak Academy EdTech Platform</span>
+                </div>
+                <ul>
+                    <li>Developed an interactive Educational Tech portal designed for students to access course modules, syllabi, and learning roadmaps.</li>
+                    <li>Engineered a responsive progress tracker and course filtration system using dynamic DOM manipulation.</li>
+                    <li>Designed an intuitive UI focusing on readable typography, dark/light contrast balance, and structured course cards.</li>
+                    <li>Optimized website loading speed and asset compression for smooth performance on lower-bandwidth mobile networks.</li>
+                </ul>
+            </div>
+
+            <div class="item-block">
+                <div class="item-header">
+                    <span class="item-title">FinTech Analytics Dashboard</span>
+                </div>
+                <ul>
+                    <li>Created a real-time Financial Analytics Web App providing visual insights into divisional revenue, expenses, and profit margins.</li>
+                    <li>Implemented interactive line and bar charts to render dynamic business performance data.</li>
+                    <li>Integrated secure client-side authentication modals with encrypted session handling stored in local databases.</li>
+                    <li>Built an automated report export tool allowing financial officers to download confidential summary reports instantly.</li>
+                </ul>
+            </div>
+
+            <div class="item-block">
+                <div class="item-header">
+                    <span class="item-title">Vinay Cafe POS & Online Ordering System</span>
+                </div>
+                <ul>
+                    <li>Engineered a Point-of-Sale (POS) and food ordering web application with dynamic menu categories and search filters.</li>
+                    <li>Developed real-time shopping cart management logic allowing item addition, quantity adjustments, and tax/discount calculations.</li>
+                    <li>Built an online checkout system that captures delivery addresses and generates instant official tax invoices/cash receipts.</li>
+                    <li>Included built-in browser print functionality enabling staff or users to print physical order tickets directly.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section>
+            <div class="section-title">Education</div>
+            <table class="edu-table">
+                <thead>
+                    <tr>
+                        <th>Degree / Course</th>
+                        <th>Institution / Board</th>
+                        <th>Year</th>
+                        <th>Marks / Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B.Sc. Computer Science (BSc CS)</td>
+                        <td>Deogiri College, Chhatrapati Sambhajinagar (BAMU)</td>
+                        <td>2025 - 2028</td>
+                        <td>Pursuing (2nd Year)</td>
+                    </tr>
+                    <tr>
+                        <td>Higher Secondary Certificate (HSC)</td>
+                        <td>Maharashtra State Board (12th)</td>
+                        <td>2024</td>
+                        <td><strong>77.60%</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Secondary School Certificate (SSC)</td>
+                        <td>Maharashtra State Board (10th)</td>
+                        <td>2022</td>
+                        <td><strong>84.40%</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- CREATIVE ACHIEVEMENTS & INTERESTS -->
+        <section>
+            <div class="section-title">Achievements & Interests</div>
+            <ul>
+                <li><strong>Generative AI & Prompt Engineering:</strong> Skilled in prompt design for 3D gaming characters, cinematic video generation, and visual storytelling.</li>
+                <li><strong>Content Creation & Scriptwriting:</strong> Experienced in audience engagement strategies, short-form scriptwriting, and thumbnail design.</li>
+                <li><strong>Languages Known:</strong> English, Marathi, Hindi.</li>
+            </ul>
+        </section>
+    </div>
+
+</body>
+</html>

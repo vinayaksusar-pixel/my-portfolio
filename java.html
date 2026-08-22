@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mastery Quiz — Vinayak Susar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f4f0e5;
+            --ink: #1d2132;
+            --muted: #686a74;
+            --line: #bab9b5;
+            --lime: #b8f33d;
+            --coral: #ef745e;
+            --sky: #a7d8e6;
+            --mono: "DM Mono", monospace;
+            --sans: "Space Grotesk", sans-serif;
+            --shadow: 6px 6px 0 rgba(29, 33, 50, .13);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Top Bar with Logo and Back Link */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(29, 33, 50, .1);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            color: var(--ink);
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border: 1px solid var(--ink);
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover { 
+            background: var(--coral);
+            color: var(--ink);
+            border-color: var(--coral);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: -.05em;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .quiz-card {
+            background: #faf7ef;
+            border: 1px solid var(--ink);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: var(--paper);
+            border: 1px solid rgba(29, 33, 50, .3);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            border-color: var(--ink);
+            background: var(--lime);
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            background: var(--lime) !important;
+            border-color: var(--ink) !important;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background: var(--coral) !important;
+            color: white !important;
+            border-color: var(--ink) !important;
+        }
+
+        .explanation-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #e6f7ff;
+            border-left: 4px solid #0366d6;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: none; 
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .explanation-box strong {
+            color: #0366d6;
+            font-family: var(--mono);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .controls {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-action {
+            background: var(--ink);
+            color: var(--paper);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--coral);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-action:hover {
+            transform: translate(-2px, -2px);
+        }
+
+        .score-board {
+            font-family: var(--mono);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .certificate-card {
+            border: 8px double var(--ink);
+            background: #ffffff;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            margin-top: 20px;
+        }
+        .cert-title {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .cert-subtitle {
+            font-family: var(--mono);
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+        .user-name {
+            font-size: 2.2rem;
+            color: var(--ink);
+            border-bottom: 2px solid var(--ink);
+            display: inline-block;
+            padding: 0 20px 5px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .cert-text {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--line);
+            font-family: var(--mono);
+            font-size: 0.8rem;
+        }
+
+        .input-name {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-family: var(--sans);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificateArea, #certificateArea * { visibility: visible; }
+            #certificateArea { position: absolute; left: 0; top: 0; width: 100%; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a class="brand" href="index.html">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 8L20 34L36 8H28L20 21L12 8H4Z" fill="url(#portfolioLogoGrad)"/>
+                <path d="M14 8L20 18L26 8H20H14Z" fill="#000000"/>
+                <defs>
+                    <linearGradient id="portfolioLogoGrad" x1="4" y1="8" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#555555"/>
+                        <stop offset="0.5" stop-color="#333333"/>
+                        <stop offset="1" stop-color="#000000"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Vinayak</span>
+        </a>
+        <a href="index.html" class="back-link">← Portfolio</a>
+    </div>
+
+    <div class="header">
+        <h1>JavaScript Mastery Quiz 🚀</h1>
+        <p>Test your knowledge of Core JavaScript, ES6+, Async Code & Mechanics</p>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+        <div class="quiz-header">
+            <span id="quizTopic">Topic: JavaScript (ES6+)</span>
+            <span id="questionProgress">Question 1/100</span>
+        </div>
+
+        <div class="question-text" id="questionText">Loading question...</div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="explanation-box" id="explanationBox"></div>
+
+        <div class="controls">
+            <div class="score-board">Score: <span id="scoreText">0</span></div>
+            <button class="btn-action" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question ↗</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 100 JavaScript Questions with Explanations
+    const quizData = [
+        { q: "Which keyword is used to declare a block-scoped variable that cannot be reassigned?", options: ["var", "let", "const", "global"], answer: 2, explanation: "'const' creates a block-scoped variable whose reference cannot be reassigned after declaration." },
+        { q: "What is the result of typeof NaN in JavaScript?", options: ["'number'", "'NaN'", "'undefined'", "'object'"], answer: 0, explanation: "In JavaScript, NaN (Not-a-Number) is technically a numeric data type, so typeof NaN evaluates to 'number'." },
+        { q: "What is the output of '2' + 2 in JavaScript?", options: ["4", "'22'", "NaN", "TypeError"], answer: 1, explanation: "The + operator triggers string concatenation when one operand is a string, converting 2 to '2' and resulting in '22'." },
+        { q: "What is the output of '2' - 1 in JavaScript?", options: ["1", "'21'", "NaN", "TypeError"], answer: 0, explanation: "The - operator attempts numeric conversion, coercing the string '2' to the number 2, yielding 1." },
+        { q: "Which of the following is a Closure in JavaScript?", options: ["A function bundled with references to its surrounding state (lexical environment)", "A function that returns a Promise", "A method inside an object", "A loop that terminates early"], answer: 0, explanation: "A closure gives an inner function access to an outer function's scope even after the outer function has returned." },
+        { q: "What is Hoisting in JavaScript?", options: ["Moving function and variable declarations to the top of their containing scope during compilation", "Compressing JS code for production", "Converting string to number automatically", "Executing code asynchronously"], answer: 0, explanation: "Hoisting is JS behavior where variable and function declarations are put into memory during the compile phase." },
+        { q: "What is the difference between '==' and '==='?", options: ["'==' checks value only (with coercion), '===' checks value and type without coercion", "'===' is used for strings only", "'==' checks type, '===' checks value", "There is no difference"], answer: 0, explanation: "'==' performs type coercion before comparison, whereas '===' strictly checks both data type and value." },
+        { q: "Which method converts a JSON string into a JavaScript object?", options: ["JSON.stringify()", "JSON.parse()", "JSON.toObject()", "Object.parse()"], answer: 1, explanation: "JSON.parse() parses a JSON string and constructs the JavaScript value or object described by the string." },
+        { q: "Which method converts a JavaScript object into a JSON string?", options: ["JSON.stringify()", "JSON.parse()", "JSON.toString()", "Object.stringify()"], answer: 0, explanation: "JSON.stringify() converts a JavaScript object or value to a JSON-formatted string." },
+        { q: "What does the 'this' keyword refer to inside a standard function (non-strict mode) called globally?", options: ["The function itself", "The global object (window in browsers)", "null", "undefined"], answer: 1, explanation: "In non-strict mode, a global function call sets 'this' to the global object (window in browser, global in Node.js)." },
+        { q: "How do Arrow Functions handle the 'this' keyword differently than regular functions?", options: ["They have their own dynamic 'this'", "They inherit 'this' lexically from the enclosing scope", "They bind 'this' to null", "They change 'this' to an array"], answer: 1, explanation: "Arrow functions do not bind their own 'this'; instead, they inherit 'this' lexically from the parent scope." },
+        { q: "Which built-in array method creates a new array populated with the results of calling a provided function on every element?", options: ["forEach()", "map()", "filter()", "reduce()"], answer: 1, explanation: "map() executes a function on each element and returns a brand-new array containing the returned values." },
+        { q: "Which array method returns a new array with all elements that pass a test implemented by a provided function?", options: ["map()", "filter()", "some()", "find()"], answer: 1, explanation: "filter() evaluates a predicate function for each element and keeps only those that return true." },
+        { q: "Which array method executes a user-supplied 'reducer' callback function on each element to condense the array to a single value?", options: ["map()", "filter()", "reduce()", "flat()"], answer: 2, explanation: "reduce() iterates through an array, accumulating values into a single summary output value." },
+        { q: "What does the Array.prototype.forEach() method return?", options: ["A new array", "The modified array", "undefined", "The length of the array"], answer: 2, explanation: "forEach() simply executes a provided function once for each array element and always returns undefined." },
+        { q: "What is the Event Loop in JavaScript responsible for?", options: ["Compiling JS into machine code", "Executing synchronous code, collecting and processing events, and executing queued sub-tasks", "Handling CSS animations", "Managing database connections"], answer: 1, explanation: "The Event Loop constantly checks the Call Stack and Microtask/Macrotask Queues to execute async callbacks." },
+        { q: "Which task queue has higher priority in the Event Loop: Microtask Queue or Macrotask Queue?", options: ["Macrotask Queue", "Microtask Queue", "They have equal priority", "It depends on the browser"], answer: 1, explanation: "The Event Loop empties the Microtask Queue (Promises, process.nextTick) completely before processing the next Macrotask (setTimeout)." },
+        { q: "Which of the following schedules a task into the Macrotask queue?", options: ["Promise.then()", "queueMicrotask()", "setTimeout()", "async/await"], answer: 2, explanation: "setTimeout, setInterval, and setImmediate place their callbacks into the Macrotask Queue." },
+        { q: "Which of the following schedules a task into the Microtask queue?", options: ["setTimeout()", "setInterval()", "Promise.resolve().then()", "requestAnimationFrame()"], answer: 2, explanation: "Promise handlers (.then, .catch, .finally) and queueMicrotask are queued into the Microtask Queue." },
+        { q: "What state is a Promise in initially when created?", options: ["fulfilled", "rejected", "pending", "settled"], answer: 2, explanation: "A newly created Promise is in the 'pending' state until it is either fulfilled or rejected." },
+        { q: "What method allows you to execute code when a Promise is settled, regardless of whether it was fulfilled or rejected?", options: [".then()", ".catch()", ".finally()", ".always()"], answer: 2, explanation: ".finally() runs a callback once a Promise settles (fulfilled or rejected), useful for cleanup tasks." },
+        { q: "What does Promise.all() do if any of the passed Promises reject?", options: ["Resolves with successful ones and ignores rejected", "Immediately rejects with the reason of the first Promise that rejected", "Waits for all to finish anyway", "Returns null"], answer: 1, explanation: "Promise.all() is fail-fast: if any single input Promise rejects, it immediately rejects the entire returned Promise." },
+        { q: "Which Promise static method waits until ALL input Promises have settled (either fulfilled or rejected)?", options: ["Promise.all()", "Promise.allSettled()", "Promise.race()", "Promise.any()"], answer: 1, explanation: "Promise.allSettled() waits for all promises to complete and returns an array of objects describing each outcome." },
+        { q: "Which Promise static method resolves or rejects as soon as ANY of the input Promises resolves or rejects?", options: ["Promise.all()", "Promise.race()", "Promise.any()", "Promise.first()"], answer: 1, explanation: "Promise.race() settles as soon as the first Promise in the iterable settles (either resolved or rejected)." },
+        { q: "Which Promise static method resolves as soon as ANY of the input Promises fulfills (ignores rejections unless all reject)?", options: ["Promise.all()", "Promise.race()", "Promise.any()", "Promise.some()"], answer: 2, explanation: "Promise.any() returns the first fulfilled promise. It only rejects if all input promises reject." },
+        { q: "What does an 'async' function always return?", options: ["The raw return value inside it", "A Promise", "A Generator", "undefined"], answer: 1, explanation: "An async function implicitly wraps its return value in a resolved Promise (or returns an existing Promise)." },
+        { q: "Where can the 'await' keyword be used in JavaScript?", options: ["Inside any regular function", "Only inside an async function or at the top level of a module", "Inside loops only", "Inside object literals"], answer: 1, explanation: "'await' pauses async function execution until a Promise settles, valid inside async functions or top-level ES modules." },
+        { q: "What is the Temporal Dead Zone (TDZ)?", options: ["The area where deleted variables are stored", "The time between entering a scope and a variable's initialization with let or const", "The timeout period of setTimeout", "An error handling zone"], answer: 1, explanation: "Variables declared with let and const exist in the TDZ from the start of block scope until declaration execution." },
+        { q: "What is the result of typeof null in JavaScript?", options: ["'null'", "'undefined'", "'object'", "'boolean'"], answer: 2, explanation: "typeof null returns 'object'. This is a historical bug in JavaScript's initial implementation." },
+        { q: "What is the result of typeof undefined?", options: ["'null'", "'undefined'", "'object'", "'value'"], answer: 1, explanation: "The typeof operator correctly returns the string 'undefined' for an undefined variable or property." },
+        { q: "What is the Spread Operator syntax in ES6?", options: ["...", "***", "&&&", "==="], answer: 0, explanation: "The spread operator (...) expands an iterable (like an array or string) into individual elements." },
+        { q: "What is Rest Parameter syntax used for in function declarations?", options: ["To pause function execution", "To collect multiple arguments into a single array parameter", "To export variables", "To rest memory"], answer: 1, explanation: "Rest parameters (...args) allow a function to accept an indefinite number of arguments as an array." },
+        { q: "What feature is illustrated by: const { name, age } = person;", options: ["Array Spreading", "Object Destructuring", "Prototypal Inheritance", "Currying"], answer: 1, explanation: "Object Destructuring allows unpacking properties from objects directly into distinct variables." },
+        { q: "What feature is illustrated by: const [first, second] = numbers;", options: ["Array Destructuring", "Object Mapping", "Spread Properties", "Set Unpacking"], answer: 0, explanation: "Array Destructuring unpacks elements from arrays sequentially into declared variables." },
+        { q: "What does optional chaining '?.' do?", options: ["Ternary operation shortform", "Reads property value deeply without raising an error if an intermediate reference is nullish", "Creates a optional parameter", "Links promises together"], answer: 1, explanation: "Optional chaining (?.) short-circuits and evaluates to undefined if the object before ?. is null or undefined." },
+        { q: "What does the Nullish Coalescing Operator '??' evaluate?", options: ["Returns right-hand side if left side is falsy (including 0, '')", "Returns right-hand side ONLY if left side is null or undefined", "Checks if two values are null", "Combines two strings"], answer: 1, explanation: "Unlike '||' which checks for falsy values, '??' only fallback to right operand if left is strictly null or undefined." },
+        { q: "What is Prototypal Inheritance in JavaScript?", options: ["Classes inheriting from parent classes statically", "Objects inheriting properties and methods directly from other objects via prototype chain", "Interfaces extending other interfaces", "Compiling code into C++"], answer: 1, explanation: "JS objects have a link to a prototype object. When accessing a property, JS searches up this prototype chain." },
+        { q: "Which method sets the prototype of an existing object?", options: ["Object.setPrototypeOf()", "Object.createPrototype()", "Object.bindProto()", "Class.extend()"], answer: 0, explanation: "Object.setPrototypeOf(obj, prototype) sets the prototype (internal [[Prototype]]) of a specified object." },
+        { q: "Which method creates a new object using an existing object as the prototype?", options: ["Object.assign()", "Object.create()", "Object.clone()", "Object.new()"], answer: 1, explanation: "Object.create(proto) creates a fresh object whose [[Prototype]] points to the passed object." },
+        { q: "What does Object.freeze() do to an object?", options: ["Makes an object invisible", "Prevents adding, deleting, or modifying existing properties of the object", "Prevents adding properties only, but allows modifying existing ones", "Converts object to string"], answer: 1, explanation: "Object.freeze() creates a shallow-frozen object: properties cannot be added, deleted, or altered." },
+        { q: "What does Object.seal() do to an object?", options: ["Prevents adding or deleting properties, but allows modifying existing writable properties", "Freezes everything permanently", "Converts to JSON", "Locks object in local storage"], answer: 0, explanation: "Object.seal() prevents new properties from being added or deleted, but existing values can still be changed if writable." },
+        { q: "Which ES6 Data Structure stores UNIQUE values of any type?", options: ["Map", "Set", "WeakMap", "Object"], answer: 1, explanation: "A Set is a collection of values where each value can occur only once." },
+        { q: "How do Map and Object differ in JavaScript?", options: ["Map keys can be of any data type (functions, objects, primitives), whereas Object keys are strings/symbols", "Objects are faster than Maps always", "Maps cannot be iterated", "Objects preserve insertion order guaranteed"], answer: 0, explanation: "A Map allows any data type as a key and maintains key insertion order during iteration." },
+        { q: "How does WeakMap differ from a standard Map?", options: ["WeakMap allows primitive keys only", "WeakMap holds weak references to key objects, allowing garbage collection if no other references exist", "WeakMap is slower", "WeakMap supports size property"], answer: 1, explanation: "WeakMap keys must be objects, and they do not prevent garbage collection if the key object has no other references." },
+        { q: "How does WeakSet differ from a standard Set?", options: ["WeakSet stores primitive numbers only", "WeakSet stores objects only and holds weak references to them", "WeakSet is clearable with .clear()", "WeakSet can be iterated with for...of"], answer: 1, explanation: "WeakSet collections store objects only and allow them to be garbage-collected if no other references remain." },
+        { q: "What is Symbol in ES6?", options: ["A new layout component", "A primitive data type used to create unique, anonymous identifiers", "A string formatting tool", "A mathematical operator"], answer: 1, explanation: "Symbol is a primitive type that returns a guaranteed unique identifier, often used for non-clashing object property keys." },
+        { q: "What is Function Currying?", options: ["Executing functions inside a loop", "Translating a function with multiple arguments into a sequence of functions that each take a single argument", "Binding functions to DOM elements", "Converting regular function to arrow function"], answer: 1, explanation: "Currying transforms f(a, b, c) into callable f(a)(b)(c)." },
+        { q: "What is Function Debouncing?", options: ["Running a function repeatedly at set intervals", "Ensuring a function is not called again until a certain amount of time has passed since its last invocation", "Caching function returns", "Running async calls in parallel"], answer: 1, explanation: "Debouncing limits the rate at which a function fires, delaying execution until user activity stops (e.g., search input)." },
+        { q: "What is Function Throttling?", options: ["Limiting the maximum number of times a function can be called over a given time interval", "Delaying execution until typing stops", "Executing functions backwards", "Stopping execution on error"], answer: 0, explanation: "Throttling guarantees that a function is executed at most once per specified time window (e.g., scroll events)." },
+        { q: "Which method calls a function with a given 'this' value and arguments provided individually (comma separated)?", options: ["call()", "apply()", "bind()", "construct()"], answer: 0, explanation: "Function.prototype.call(thisArg, arg1, arg2, ...) invokes the function immediately with explicit arguments." },
+        { q: "Which method calls a function with a given 'this' value and arguments provided as an ARRAY?", options: ["call()", "apply()", "bind()", "concat()"], answer: 1, explanation: "Function.prototype.apply(thisArg, [arg1, arg2]) invokes the function immediately using an array of arguments." },
+        { q: "Which method creates a NEW function that, when called, has its 'this' keyword set to a provided value?", options: ["call()", "apply()", "bind()", "attach()"], answer: 2, explanation: "Function.prototype.bind(thisArg) returns a bound copy of the function with 'this' pre-set for future calls." },
+        { q: "What does the Event Bubbling phase describe?", options: ["Events firing from the document root down to the target element", "Events firing from the target element upwards through its ancestors in the DOM tree", "Events staying isolated on target", "Events firing in random order"], answer: 1, explanation: "During Event Bubbling, the event triggers on the deepest target element first and bubbles up through parent nodes." },
+        { q: "What does the Event Capturing (Trickling) phase describe?", options: ["Events traveling from the target upwards", "Events traveling from the top root document down to the target element", "Events handled by web workers", "Events captured in local storage"], answer: 1, explanation: "Event Capturing travels downward from window/document through ancestors to the target element before bubbling starts." },
+        { q: "How do you stop event bubbling in an event handler?", options: ["event.preventDefault()", "event.stopPropagation()", "event.stopImmediate()", "return false"], answer: 1, explanation: "event.stopPropagation() prevents the event from propagating further up or down the DOM tree." },
+        { q: "What does event.preventDefault() do?", options: ["Stops event bubbling to parent nodes", "Prevents the browser's default action associated with the event (e.g., preventing form submission reload)", "Removes the event listener", "Clears the DOM element"], answer: 1, explanation: "event.preventDefault() cancels the default behavior that the browser executes for that element/event." },
+        { q: "What is Event Delegation?", options: ["Attaching event listeners to every single child node", "Adding a single event listener to a parent element to manage events for all current and future children via bubbling", "Delegating events to a Web Worker", "Handling events using server callbacks"], answer: 1, explanation: "Event Delegation takes advantage of bubbling by placing one listener on a parent to handle events on its descendants." },
+        { q: "What is the difference between innerHTML and textContent?", options: ["innerHTML parses HTML tags, textContent returns raw text without rendering HTML", "textContent is slower", "innerHTML works on input elements only", "They are identical"], answer: 0, explanation: "innerHTML parses string content as HTML elements, while textContent strips tags and treats content purely as plain text." },
+        { q: "Which DOM method selects the FIRST element matching a specified CSS selector?", options: ["document.querySelectorAll()", "document.querySelector()", "document.getElementById()", "document.getElementsByClassName()"], answer: 1, explanation: "querySelector() returns the first Element within the document that matches the specified selector." },
+        { q: "What type of collection does document.querySelectorAll() return?", options: ["HTMLCollection (live)", "NodeList (static)", "Array", "Set"], answer: 1, explanation: "querySelectorAll() returns a static NodeList representing elements matching the CSS selectors." },
+        { q: "What is the primary difference between a live HTMLCollection and a static NodeList?", options: ["HTMLCollection automatically updates when the DOM changes; static NodeList does not", "NodeList is faster", "HTMLCollection supports array methods like .map() directly", "There is no difference"], answer: 0, explanation: "Live HTMLCollections (e.g., getElementsByTagName) reflect DOM mutations immediately; static NodeLists do not." },
+        { q: "What does 'use strict' mode do when placed at the top of a JS file or function?", options: ["Compiles JS to WebAssembly", "Enforces stricter parsing and error handling, preventing unsafe actions like undeclared variables", "Enables experimental CSS features", "Makes code asynchronous"], answer: 1, explanation: "'use strict' throws silent errors as throwable exceptions and disables features like implicit global variables." },
+        { q: "What is the output of Boolean('') or Boolean(0) or Boolean(null)?", options: ["true", "false", "undefined", "TypeError"], answer: 1, explanation: "Empty strings, 0, -0, NaN, null, undefined, and false are all 'falsy' in JavaScript." },
+        { q: "What is the output of Boolean([]) or Boolean({})?", options: ["false", "true", "undefined", "NaN"], answer: 1, explanation: "All objects and arrays (even empty ones []) are 'truthy' in JavaScript." },
+        { q: "What does the expression Array.isArray([1, 2, 3]) return?", options: ["'array'", "true", "false", "1"], answer: 1, explanation: "Array.isArray() is the reliable way to check if a passed value is an Array (returns boolean true)." },
+        { q: "What is a Generator function in JavaScript?", options: ["A function that generates CSS classes", "A function that can yield execution and resume later using the 'function*' syntax and 'yield'", "A function that creates promises", "A random number generator"], answer: 1, explanation: "Generator functions (function*) can pause execution with yield and resume when .next() is called." },
+        { q: "What does calling generator.next() on a Generator object return?", options: ["The yielded value directly", "An object with properties { value, done }", "A Promise", "An array of values"], answer: 1, explanation: "generator.next() returns an object `{ value: ..., done: boolean }` indicating current state." },
+        { q: "What is a Module in ES6 (ESM)?", options: ["A file containing code that exports features to be imported by other modules using import/export keywords", "A CSS framework", "A database connector", "A type of loop"], answer: 0, explanation: "ES6 Modules allow splitting JS into reusable files using explicit 'export' and 'import' declarations." },
+        { q: "What is the default export syntax in ES6 modules?", options: ["export default MyComponent;", "module.exports = MyComponent;", "export { MyComponent as default };", "Both A and C"], answer: 3, explanation: "Option A and C both correctly export a primary default value from an ES module." },
+        { q: "What is CommonJS module syntax primarily used in Node.js traditionally?", options: ["import / export", "require() / module.exports", "include() / define()", "fetch() / post()"], answer: 1, explanation: "CommonJS uses require('module') to import and module.exports = ... to export modules in Node.js." },
+        { q: "What is Garbage Collection in V8 engine based on?", options: ["Manual memory free calls", "Mark-and-Sweep algorithm", "Reference Counting only", "Time-based clearing"], answer: 1, explanation: "Modern JS engines use Mark-and-Sweep: unreachable objects from root references are marked and swept from memory." },
+        { q: "What causes a Memory Leak in JavaScript applications?", options: ["Creating promises", "Unintentional global variables, uncleared timers (setInterval), and detached DOM references", "Using let instead of var", "Writing arrow functions"], answer: 1, explanation: "Dangling global variables, forgotten intervals, and unremoved event listeners hold memory references unnecessarily." },
+        { q: "What does the Object.assign() method do?", options: ["Compares two objects", "Copies all enumerable own properties from one or more source objects to a target object", "Freezes an object", "Creates a deep clone of nested objects"], answer: 1, explanation: "Object.assign(target, ...sources) performs a shallow copy of properties to the target object." },
+        { q: "Is Object.assign() or the spread operator {...obj} performing a Shallow Copy or a Deep Copy?", options: ["Deep Copy", "Shallow Copy", "Neither", "It depends on strict mode"], answer: 1, explanation: "Both perform shallow copies: nested objects or arrays retain references to their original memory locations." },
+        { q: "How can you create a Native DEEP Clone of a complex object in modern JS without external libraries?", options: ["Object.assign({}, obj)", "{...obj}", "structuredClone(obj)", "JSON.parse(JSON.stringify(obj)) only"], answer: 2, explanation: "structuredClone() is a built-in browser/Node API designed for deep cloning objects (handling circular refs, Dates, etc.)." },
+        { q: "What is the output of 0.1 + 0.2 === 0.3 in JavaScript?", options: ["true", "false", "NaN", "TypeError"], answer: 1, explanation: "Due to IEEE 754 floating-point representation, 0.1 + 0.2 evaluates to 0.30000000000000004, making === 0.3 false." },
+        { q: "What does the Number.isNaN() method do compared to global isNaN()?", options: ["Number.isNaN() does NOT forcefully coerce its argument to a number first; global isNaN() does", "They are identical", "global isNaN() is more accurate", "Number.isNaN() checks for strings"], answer: 0, explanation: "Number.isNaN(x) strictly checks if x is type 'number' and value NaN. Global isNaN('abc') returns true due to string coercion." },
+        { q: "What is an Immediately Invoked Function Expression (IIFE)?", options: ["A function called inside setTimeout", "A function that runs as soon as it is defined using (function() { ... })(); syntax", "A recursive function", "An async function"], answer: 1, explanation: "An IIFE executes immediately upon definition, often used to create a private variable scope." },
+        { q: "What is the purpose of the 'instanceof' operator?", options: ["Checks if an object contains a property name", "Tests whether the prototype property of a constructor appears anywhere along an object's prototype chain", "Checks if a variable is defined", "Instantiates a new class"], answer: 1, explanation: "obj instanceof Constructor checks if Constructor.prototype exists in obj's prototype chain." },
+        { q: "What is the purpose of the 'in' operator in JavaScript?", options: ["Iterates over array items", "Returns true if the specified property is in the specified object or its prototype chain", "Checks string length", "Imports modules"], answer: 1, explanation: "'prop' in object returns true if the property name exists in the object or anywhere up its prototype chain." },
+        { q: "What does Object.prototype.hasOwnProperty() check?", options: ["If property exists in prototype chain", "If property exists directly on the specified object as an OWN property (not inherited)", "If property is writable", "If property is a function"], answer: 1, explanation: "hasOwnProperty() returns true only if the property belongs directly to the object, ignoring prototype inheritance." },
+        { q: "What does the for...in loop iterate over?", options: ["Values of an iterable (Arrays, Sets)", "Enumerable property KEYS/NAMES of an object (including inherited ones)", "Promises in a queue", "DOM Node Lists"], answer: 1, explanation: "for...in iterates over the enumerable keys (strings) of an object." },
+        { q: "What does the for...of loop iterate over?", options: ["Property keys of an object", "VALUES of an iterable object (Arrays, Strings, Maps, Sets)", "Functions inside a class", "Global window properties"], answer: 1, explanation: "for...of loops directly over values of iterable objects." },
+        { q: "What makes an object 'Iterable' in JavaScript?", options: ["It has a length property", "It implements the [Symbol.iterator] method returning an iterator object", "It is stored in local storage", "It is frozen with Object.freeze"], answer: 1, explanation: "An object is iterable if it defines a method at key [Symbol.iterator] returning an object with a .next() method." },
+        { q: "Which statement about JavaScript classes (ES6) is true?", options: ["JS classes introduce a completely new object model", "JS classes are primarily syntactical sugar over JavaScript's existing prototypal inheritance", "JS classes do not support constructors", "JS classes are compiled to Java"], answer: 1, explanation: "ES6 classes provide cleaner syntax but operate on prototypal inheritance under the hood." },
+        { q: "How do you declare a PRIVATE field in an ES6 class?", options: ["private myField;", "this._myField;", "#myField;", "protected myField;"], answer: 2, explanation: "Class fields prefixed with '#' (e.g. #privateVar) are natively private to the class." },
+        { q: "What is the purpose of the 'super' keyword in a derived class constructor?", options: ["Calls the parent class constructor and gives access to parent methods", "Creates a static variable", "Deletes the child class", "Exports the class"], answer: 0, explanation: "'super()' must be called in a child class constructor before using 'this' to initialize the parent class." },
+        { q: "What is the purpose of the 'static' keyword on class methods?", options: ["Makes method private", "Attaches method to the Class itself rather than instances of the class", "Prevents method modification", "Makes method asynchronous"], answer: 1, explanation: "Static methods are called directly on the Class (e.g., Math.max()) without instantiating an object." },
+        { q: "What does the Fetch API return?", options: ["The final parsed JSON response directly", "A Promise that resolves to a Response object", "An XML string", "An HTTP status code integer"], answer: 1, explanation: "fetch() returns a Promise that resolves to the Response object representing the HTTP stream." },
+        { q: "Does the Promise returned by fetch() reject on HTTP error status codes like 404 or 500?", options: ["Yes, it rejections automatically", "No, it resolves normally (with response.ok set to false)", "It throws a syntax error", "It re-tries the request"], answer: 1, explanation: "fetch() promises only reject on network failures or blocked requests, NOT on HTTP error statuses like 404 or 500." },
+        { q: "What is the primary difference between localStorage and sessionStorage?", options: ["localStorage data persists across browser restarts; sessionStorage data is cleared when the page session/tab ends", "sessionStorage holds more capacity", "localStorage encrypts data automatically", "sessionStorage is accessible on server"], answer: 0, explanation: "localStorage data has no expiration date; sessionStorage is deleted when the specific browser tab closes." },
+        { q: "What is the typical storage capacity limit for localStorage per origin?", options: ["100 KB", "5 MB", "1 GB", "Unlimited"], answer: 1, explanation: "Most modern web browsers allocate approximately 5 MB of local storage space per domain origin." },
+        { q: "What is the main security risk of storing sensitive tokens (like JWTs) in localStorage?", options: ["SQL Injection", "Cross-Site Scripting (XSS) attacks can read localStorage via malicious scripts", "CSRF attacks", "Buffer Overflow"], answer: 1, explanation: "Any JavaScript running on the page can access localStorage, making tokens vulnerable to theft via XSS." },
+        { q: "What attribute should be placed on Cookies to protect them from XSS access by JavaScript?", options: ["Secure", "HttpOnly", "SameSite=Strict", "Domain"], answer: 1, explanation: "HttpOnly cookies cannot be accessed via client-side JavaScript (document.cookie), mitigating XSS cookie theft." },
+        { q: "What is Web Worker used for in JavaScript?", options: ["To modify DOM elements faster", "To run heavy background tasks in a separate thread without blocking the main UI thread", "To build server APIs", "To compress image files"], answer: 1, explanation: "Web Workers run JS scripts in background threads, keeping the main UI thread smooth and responsive." },
+        { q: "Can a Web Worker directly access or manipulate the DOM?", options: ["Yes, completely", "No, Web Workers do not have access to the window, document, or DOM", "Only via jQuery", "Only in Chrome"], answer: 1, explanation: "Web Workers operate in an isolated context without DOM access; they communicate with the main thread via postMessage." },
+        { q: "What is a Service Worker primarily used for in Progressive Web Apps (PWAs)?", options: ["Styling components", "Intercepting network requests, caching assets offline, and handling background sync / push notifications", "Connecting to database", "Managing state"], answer: 1, explanation: "Service Workers act as network proxies, caching assets to enable offline-first web application experiences." },
+        { q: "What is the output of 'hello'.toUpperCase() vs String.prototype.toUpperCase.call(123)?", options: ["Both work and convert to uppercase strings", "123 throws error", "'HELLO' and '123'", "undefined"], answer: 2, explanation: "toUpperCase coerces its 'this' context to a string, executing successfully on primitive number 123 to produce '123'." },
+        { q: "What does the 'typeof' operator return for a Function?", options: ["'object'", "'function'", "'method'", "'code'"], answer: 1, explanation: "Functions in JS are special objects, but typeof explicitly evaluates them as 'function'." },
+        { q: "What is the value of Array(3)?", options: ["An array containing [3]", "An array of length 3 with empty slots (sparse array)", "[undefined, undefined, undefined]", "[null, null, null]"], answer: 1, explanation: "Array(3) constructs an array with length 3 but no initialized indices (empty slots)." }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        if (!quizData || quizData.length === 0) return;
+
+        const currentQ = quizData[currentIndex];
+
+        document.getElementById('questionProgress').innerText = `Question ${currentIndex + 1}/${quizData.length}`;
+        document.getElementById('questionText').innerText = currentQ.q;
+        
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('explanationBox').style.display = 'none';
+
+        const optionsGrid = document.getElementById('optionsGrid');
+        optionsGrid.innerHTML = '';
+
+        currentQ.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span>${String.fromCharCode(65 + index)}. ${opt}</span>`;
+            btn.onclick = () => checkAnswer(index, currentQ.answer, btn);
+            optionsGrid.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected, correct, selectedBtn) {
+        const allButtons = document.querySelectorAll('.option-btn');
+        
+        allButtons.forEach((btn, idx) => {
+            btn.disabled = true; 
+            if(idx === correct) {
+                btn.classList.add('correct'); 
+            }
+        });
+
+        if (selected === correct) {
+            score += 10;
+            document.getElementById('scoreText').innerText = score;
+        } else {
+            selectedBtn.classList.add('wrong');
+        }
+
+        const currentQ = quizData[currentIndex];
+        const expBox = document.getElementById('explanationBox');
+        expBox.innerHTML = `<strong>💡 Explanation:</strong> ${currentQ.explanation}`;
+        expBox.style.display = 'block';
+
+        document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentIndex < quizData.length - 1) {
+            currentIndex++;
+            loadQuestion();
+        } else {
+            showScoreScreen();
+        }
+    }
+
+    function showScoreScreen() {
+        document.getElementById('quizCard').innerHTML = `
+            <div style="text-align:center; padding: 20px 10px;">
+                <h2 style="font-size: 2rem; margin-bottom: 10px;">🎉 JavaScript Quiz Completed!</h2>
+                <p style="font-family:var(--mono); font-size: 1.1rem; color: var(--muted); margin-bottom: 20px;">
+                    Your Final Score: <strong style="color: var(--ink); font-size: 1.5rem;">${score} / ${quizData.length * 10}</strong>
+                </p>
+                
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;">Enter your name to generate Certificate:</p>
+                    <input type="text" id="userNameInput" class="input-name" placeholder="Your Full Name" />
+                    <br/>
+                    <button class="btn-action" onclick="generateCertificate()" style="font-size: 0.9rem; padding: 10px 20px;">🎓 Get Certificate</button>
+                </div>
+
+                <button class="btn-action" onclick="restartQuiz()" style="font-size: 0.8rem; padding: 8px 16px; background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;">Try Again ↺</button>
+            </div>
+        `;
+    }
+
+    function generateCertificate() {
+        const userName = document.getElementById('userNameInput').value.trim() || "JavaScript Developer";
+        const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const percentage = ((score / (quizData.length * 10)) * 100).toFixed(0);
+
+        document.getElementById('quizCard').innerHTML = `
+            <div id="certificateArea" class="certificate-card">
+                <div class="cert-title">Certificate of Completion</div>
+                <div class="cert-subtitle">JAVASCRIPT (ES6+) MASTERY QUIZ</div>
+                
+                <p style="margin-top: 15px; color: var(--muted);">This is proudly presented to</p>
+                <div class="user-name">${userName}</div>
+                
+                <p class="cert-text">
+                    For successfully completing the comprehensive 100-Question JavaScript Assessment with a total score of 
+                    <strong>${score} points (${percentage}%)</strong>.
+                </p>
+
+                <div class="cert-footer">
+                    <div>
+                        <strong>Date:</strong> ${today}
+                    </div>
+                    <div>
+                        <strong style="font-size: 1.1rem;">Vinayak Susar</strong><br/>
+                        <span style="color: var(--muted); font-size: 0.75rem;">Platform Author</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print" style="text-align: center; margin-top: 25px; display: flex; gap: 10px; justify-content: center;">
+                <button class="btn-action" onclick="window.print()">🖨️ Print / Save PDF</button>
+                <button class="btn-action" onclick="restartQuiz()" style="background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;">Restart Quiz ↺</button>
+            </div>
+        `;
+    }
+
+    function restartQuiz() {
+        currentIndex = 0;
+        score = 0;
+        document.getElementById('scoreText').innerText = score;
+        
+        document.getElementById('quizCard').innerHTML = `
+            <div class="quiz-header">
+                <span id="quizTopic">Topic: JavaScript (ES6+)</span>
+                <span id="questionProgress"></span>
+            </div>
+            <div class="question-text" id="questionText">Loading question...</div>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="explanation-box" id="explanationBox"></div>
+            <div class="controls">
+                <div class="score-board">Score: <span id="scoreText">0</span></div>
+                <button class="btn-action" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question ↗</button>
+            </div>
+        `;
+        loadQuestion();
+    }
+
+    // Start Quiz
+    window.onload = function() {
+        loadQuestion();
+    };
+</script>
+
+</body>
+</html>

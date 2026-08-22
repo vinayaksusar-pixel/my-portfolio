@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Mastery Quiz — Vinayak Susar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f4f0e5;
+            --ink: #1d2132;
+            --muted: #686a74;
+            --line: #bab9b5;
+            --lime: #b8f33d;
+            --coral: #ef745e;
+            --sky: #a7d8e6;
+            --mono: "DM Mono", monospace;
+            --sans: "Space Grotesk", sans-serif;
+            --shadow: 6px 6px 0 rgba(29, 33, 50, .13);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Top Bar with Logo and Back Link */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(29, 33, 50, .1);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            color: var(--ink);
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border: 1px solid var(--ink);
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover { 
+            background: var(--coral);
+            color: var(--ink);
+            border-color: var(--coral);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: -.05em;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .quiz-card {
+            background: #faf7ef;
+            border: 1px solid var(--ink);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: var(--paper);
+            border: 1px solid rgba(29, 33, 50, .3);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            border-color: var(--ink);
+            background: var(--lime);
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            background: var(--lime) !important;
+            border-color: var(--ink) !important;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background: var(--coral) !important;
+            color: white !important;
+            border-color: var(--ink) !important;
+        }
+
+        /* Explanation Box Design */
+        .explanation-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #e6f7ff;
+            border-left: 4px solid #0366d6;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: none; 
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .explanation-box strong {
+            color: #0366d6;
+            font-family: var(--mono);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .controls {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-action {
+            background: var(--ink);
+            color: var(--paper);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--coral);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-action:hover {
+            transform: translate(-2px, -2px);
+        }
+
+        .score-board {
+            font-family: var(--mono);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Certificate Styling */
+        .certificate-card {
+            border: 8px double var(--ink);
+            background: #ffffff;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            margin-top: 20px;
+        }
+        .cert-title {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .cert-subtitle {
+            font-family: var(--mono);
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+        .user-name {
+            font-size: 2.2rem;
+            color: var(--ink);
+            border-bottom: 2px solid var(--ink);
+            display: inline-block;
+            padding: 0 20px 5px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .cert-text {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--line);
+            font-family: var(--mono);
+            font-size: 0.8rem;
+        }
+
+        .input-name {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-family: var(--sans);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificateArea, #certificateArea * { visibility: visible; }
+            #certificateArea { position: absolute; left: 0; top: 0; width: 100%; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Custom Brand Top Bar -->
+    <div class="top-bar">
+        <a class="brand" href="index.html">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 8L20 34L36 8H28L20 21L12 8H4Z" fill="url(#portfolioLogoGrad)"/>
+                <path d="M14 8L20 18L26 8H20H14Z" fill="#000000"/>
+                <defs>
+                    <linearGradient id="portfolioLogoGrad" x1="4" y1="8" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#555555"/>
+                        <stop offset="0.5" stop-color="#333333"/>
+                        <stop offset="1" stop-color="#000000"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Vinayak</span>
+        </a>
+        <a href="index.html" class="back-link">← Portfolio</a>
+    </div>
+
+    <div class="header">
+        <h1>DSA Mastery Quiz 🚀</h1>
+        <p>Test your Data Structures & Algorithms logic</p>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+        <div class="quiz-header">
+            <span id="quizTopic">Topic: Data Structures & Algorithms</span>
+            <span id="questionProgress">Question 1/100</span>
+        </div>
+
+        <div class="question-text" id="questionText">Loading question...</div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <!-- Explanation Box -->
+        <div class="explanation-box" id="explanationBox"></div>
+
+        <div class="controls">
+            <div class="score-board">Score: <span id="scoreText">0</span></div>
+            <button class="btn-action" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question ↗</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 100 DSA Questions with English Explanations
+    const quizData = [
+        { q: "What is a Data Structure?", options: ["A programming language", "A collection of algorithms", "A way to store and organize data", "A type of computer hardware"], answer: 2, explanation: "A data structure is a specialized format for organizing, processing, retrieving, and storing data in memory." },
+        { q: "Which data structure is based on the LIFO principle?", options: ["Tree", "Queue", "Stack", "Linked List"], answer: 2, explanation: "LIFO stands for Last In First Out. In a Stack, the last element added is the first one to be removed." },
+        { q: "Which data structure is based on the FIFO principle?", options: ["Tree", "Queue", "Stack", "Graph"], answer: 1, explanation: "FIFO stands for First In First Out. In a Queue, the first element added is the first one to be removed." },
+        { q: "What is the time complexity of accessing an element in an array?", options: ["O(n)", "O(log n)", "O(1)", "O(n^2)"], answer: 2, explanation: "Arrays provide O(1) constant time access because memory is allocated continuously, and elements are accessed directly via index." },
+        { q: "Which of the following is a linear data structure?", options: ["Array", "AVL Tree", "Graph", "Binary Tree"], answer: 0, explanation: "In linear data structures like Arrays, Stacks, Queues, and Linked Lists, elements are arranged sequentially." },
+        { q: "Which of the following is a non-linear data structure?", options: ["Stack", "Queue", "Linked List", "Tree"], answer: 3, explanation: "In non-linear data structures like Trees and Graphs, elements are not arranged in a sequential order." },
+        { q: "In a linked list, each node contains a data field and a...", options: ["Link to the previous node only", "Pointer to the next node", "Value of the next node", "Pointer to the root"], answer: 1, explanation: "Each node in a singly linked list contains the data and a pointer (reference) to the next node in the sequence." },
+        { q: "What is the time complexity of inserting an element at the beginning of a singly linked list?", options: ["O(1)", "O(n)", "O(log n)", "O(n log n)"], answer: 0, explanation: "Inserting at the beginning only requires updating the head pointer and the new node's next pointer, taking O(1) time." },
+        { q: "Which data structure allows insertion and deletion from both ends?", options: ["Stack", "Queue", "Deque (Double Ended Queue)", "Priority Queue"], answer: 2, explanation: "A Deque (Double-Ended Queue) allows elements to be added or removed from both the front and the rear." },
+        { q: "What is a circular queue?", options: ["A queue with a fixed size", "A queue where the last position is connected to the first", "A queue implemented using a circular linked list", "Both B and C"], answer: 3, explanation: "A Circular Queue connects the last position back to the first position to make better use of memory." },
+        { q: "Which traversal of a Binary Search Tree (BST) visits nodes in ascending order?", options: ["Pre-order", "In-order", "Post-order", "Level-order"], answer: 1, explanation: "In-order traversal (Left, Root, Right) of a BST always processes the nodes in sorted (ascending) order." },
+        { q: "What is the worst-case time complexity of searching in a Binary Search Tree?", options: ["O(log n)", "O(n)", "O(n log n)", "O(1)"], answer: 1, explanation: "If a BST becomes skewed (like a linked list), the search operation takes O(n) time." },
+        { q: "Which tree is height-balanced?", options: ["Binary Search Tree", "AVL Tree", "B-Tree", "Both B and C"], answer: 3, explanation: "AVL Trees and B-Trees automatically maintain their balance, ensuring operations remain O(log n)." },
+        { q: "What is the maximum number of children a node can have in a Binary Tree?", options: ["1", "2", "3", "Any number"], answer: 1, explanation: "By definition, a Binary Tree restricts each node to have at most two children (left and right)." },
+        { q: "In a Min-Heap, the root node contains...", options: ["The median element", "The maximum element", "The minimum element", "A random element"], answer: 2, explanation: "In a Min-Heap, the value of each node is greater than or equal to the value of its parent, making the root the minimum element." },
+        { q: "In a Max-Heap, the root node contains...", options: ["The median element", "The maximum element", "The minimum element", "A random element"], answer: 1, explanation: "In a Max-Heap, the parent is always greater than or equal to its children, making the root the maximum element." },
+        { q: "Which data structure is most suitable for implementing a Priority Queue?", options: ["Stack", "Linked List", "Heap", "Array"], answer: 2, explanation: "Heaps (Min-Heap or Max-Heap) provide efficient O(log n) time complexity for inserting and extracting the highest/lowest priority element." },
+        { q: "Which graph traversal uses a Queue data structure?", options: ["Depth First Search (DFS)", "Breadth First Search (BFS)", "Dijkstra's Algorithm", "Kruskal's Algorithm"], answer: 1, explanation: "Breadth First Search (BFS) explores nodes level by level, which naturally aligns with the FIFO structure of a Queue." },
+        { q: "Which graph traversal uses a Stack data structure?", options: ["Depth First Search (DFS)", "Breadth First Search (BFS)", "Prim's Algorithm", "Bellman-Ford Algorithm"], answer: 0, explanation: "Depth First Search (DFS) explores as deep as possible before backtracking, aligning with the LIFO structure of a Stack (or recursion)." },
+        { q: "What is an adjacency matrix?", options: ["A 1D array representing graph edges", "A 2D array representing connections between vertices", "A list of connected components", "A type of tree"], answer: 1, explanation: "An adjacency matrix is a 2D array of size V x V where matrix[i][j] is 1 if there is an edge between vertex i and j." },
+        { q: "What is the time complexity of binary search on a sorted array?", options: ["O(n)", "O(log n)", "O(1)", "O(n log n)"], answer: 1, explanation: "Binary search cuts the search space in half with each step, leading to an O(log n) time complexity." },
+        { q: "Which searching algorithm requires the array to be sorted beforehand?", options: ["Linear Search", "Binary Search", "Hash Search", "Breadth First Search"], answer: 1, explanation: "Binary Search relies on the array being sorted to determine whether to search the left or right half." },
+        { q: "What is the worst-case time complexity of Bubble Sort?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], answer: 2, explanation: "In the worst case (reverse sorted array), Bubble Sort compares and swaps adjacent elements O(n^2) times." },
+        { q: "Which sorting algorithm is considered the fastest in the average case?", options: ["Bubble Sort", "Insertion Sort", "Selection Sort", "Quick Sort"], answer: 3, explanation: "Quick Sort is highly efficient in practice with an average-case time complexity of O(n log n)." },
+        { q: "Which algorithmic paradigm is Quick Sort based on?", options: ["Dynamic Programming", "Greedy Approach", "Divide and Conquer", "Backtracking"], answer: 2, explanation: "Quick Sort divides the array into two sub-arrays around a pivot and recursively sorts them." },
+        { q: "Which algorithmic paradigm is Merge Sort based on?", options: ["Dynamic Programming", "Greedy Approach", "Divide and Conquer", "Backtracking"], answer: 2, explanation: "Merge Sort recursively divides the array into halves until single elements remain, then merges them back in sorted order." },
+        { q: "What is the time complexity of Merge Sort in all cases (Best, Average, Worst)?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], answer: 1, explanation: "Merge Sort always divides the array in half and takes linear time to merge, guaranteeing O(n log n) performance." },
+        { q: "Which sorting algorithm is NOT stable?", options: ["Merge Sort", "Insertion Sort", "Bubble Sort", "Quick Sort"], answer: 3, explanation: "Quick Sort is not stable because swapping elements relative to the pivot can change the relative order of equal elements." },
+        { q: "What is Hashing?", options: ["Sorting elements", "Converting a given key into a smaller number for array indexing", "Encrypting data", "Compressing data"], answer: 1, explanation: "Hashing uses a hash function to map a large key to a smaller integer, which acts as an index in a hash table." },
+        { q: "What is a Hash Collision?", options: ["When two tables collide", "When a hash function generates the same index for different keys", "When the hash table is full", "When a key cannot be hashed"], answer: 1, explanation: "A collision occurs when two distinct keys produce the exact same hash value (index)." },
+        { q: "Which technique is used to resolve hash collisions by probing for the next empty slot?", options: ["Chaining", "Linear Probing", "Double Hashing", "Rehashing"], answer: 1, explanation: "Linear probing resolves collisions by sequentially checking the next available index in the array until an empty slot is found." },
+        { q: "Which technique resolves hash collisions using linked lists?", options: ["Linear Probing", "Quadratic Probing", "Chaining", "Open Addressing"], answer: 2, explanation: "Chaining handles collisions by making each slot in the hash table point to a linked list of entries that hash to the same index." },
+        { q: "What is the time complexity of searching in a Hash Table (average case)?", options: ["O(n)", "O(log n)", "O(1)", "O(n^2)"], answer: 2, explanation: "A good hash function minimizes collisions, allowing elements to be found directly in O(1) constant time on average." },
+        { q: "What is Dynamic Programming?", options: ["Writing code continuously", "Solving complex problems by breaking them down into simpler overlapping subproblems", "Programming using dynamic typed languages", "A type of sorting algorithm"], answer: 1, explanation: "Dynamic Programming optimizes recursion by storing the results of overlapping subproblems to avoid redundant calculations." },
+        { q: "Which property is essential for a problem to be solved using Dynamic Programming?", options: ["Optimal Substructure", "Overlapping Subproblems", "Both A and B", "None of the above"], answer: 2, explanation: "A problem must have Optimal Substructure (global optimum is built from local optimums) and Overlapping Subproblems." },
+        { q: "What is Memoization?", options: ["Memorizing the code", "Storing the results of expensive function calls to avoid redundant calculations (Top-Down)", "A sorting technique", "A graph traversal method"], answer: 1, explanation: "Memoization is a Top-Down DP approach where you cache the results of recursive function calls in an array or map." },
+        { q: "What is Tabulation in Dynamic Programming?", options: ["Storing results in a table iteratively (Bottom-Up)", "Top-Down approach", "A database structure", "A type of hashing"], answer: 0, explanation: "Tabulation is a Bottom-Up DP approach that builds a table iteratively from the smallest subproblems to the final answer." },
+        { q: "Which algorithm finds the shortest path from a single source to all other vertices in a weighted graph?", options: ["Prim's Algorithm", "Kruskal's Algorithm", "Dijkstra's Algorithm", "Floyd-Warshall Algorithm"], answer: 2, explanation: "Dijkstra's Algorithm uses a priority queue to greedily find the shortest path from one node to all others." },
+        { q: "Does Dijkstra's algorithm work with negative weight edges?", options: ["Yes", "No", "Only if it's a directed graph", "Only if it's a tree"], answer: 1, explanation: "Dijkstra's algorithm assumes all edge weights are non-negative. For negative weights, Bellman-Ford must be used." },
+        { q: "Which algorithm can find shortest paths with negative edge weights (no negative cycles)?", options: ["Dijkstra's", "Bellman-Ford", "Prim's", "Kruskal's"], answer: 1, explanation: "Bellman-Ford algorithm can handle negative weights and is also used to detect negative weight cycles in a graph." },
+        { q: "What does Floyd-Warshall algorithm do?", options: ["Finds Minimum Spanning Tree", "Finds all-pairs shortest path", "Sorts a graph", "Finds maximum flow"], answer: 1, explanation: "Floyd-Warshall is a DP algorithm that finds the shortest paths between all pairs of vertices in a weighted graph." },
+        { q: "What is a Minimum Spanning Tree (MST)?", options: ["A tree containing all vertices with minimum possible total edge weight", "A tree with the minimum number of nodes", "A tree with minimum height", "A Binary Search Tree"], answer: 0, explanation: "An MST is a subset of graph edges that connects all vertices together without cycles and with the minimum possible total edge weight." },
+        { q: "Which algorithm is used to find the Minimum Spanning Tree?", options: ["Kruskal's Algorithm", "Dijkstra's Algorithm", "Bellman-Ford", "Floyd-Warshall"], answer: 0, explanation: "Kruskal's and Prim's algorithms are the two most famous greedy algorithms used to find the Minimum Spanning Tree." },
+        { q: "Prim’s Algorithm is based on which paradigm?", options: ["Divide and Conquer", "Dynamic Programming", "Greedy Approach", "Backtracking"], answer: 2, explanation: "Prim's algorithm builds the MST by greedily picking the smallest edge that connects a visited vertex to an unvisited vertex." },
+        { q: "Kruskal's Algorithm usually uses which data structure to check for cycles?", options: ["Stack", "Queue", "Disjoint Set (Union-Find)", "Hash Table"], answer: 2, explanation: "Kruskal's algorithm sorts edges and uses the Disjoint Set (Union-Find) data structure to ensure adding an edge doesn't form a cycle." },
+        { q: "Which sorting algorithm is used as a subroutine in Radix Sort?", options: ["Quick Sort", "Merge Sort", "Counting Sort", "Heap Sort"], answer: 2, explanation: "Radix Sort relies on a stable sorting algorithm like Counting Sort to sort elements digit by digit." },
+        { q: "What is the space complexity of an in-place sorting algorithm like Heap Sort?", options: ["O(n)", "O(log n)", "O(1)", "O(n^2)"], answer: 2, explanation: "In-place sorting algorithms sort the array by swapping elements within the original array, requiring O(1) extra space." },
+        { q: "What is a complete binary tree?", options: ["All levels are completely filled except possibly the last, which is filled from left to right", "Every node has 0 or 2 children", "All leaves are at the same level", "A tree with N nodes"], answer: 0, explanation: "A Complete Binary Tree is perfectly balanced, with the last level filled strictly from left to right (e.g., used in Heaps)." },
+        { q: "What is a strictly binary tree (full binary tree)?", options: ["All levels are completely filled", "Every node has exactly 0 or 2 children", "It has exactly two leaves", "None of the above"], answer: 1, explanation: "In a Full Binary Tree, every node other than the leaves has exactly two children." },
+        { q: "What is the maximum number of nodes at level 'L' in a binary tree (root at level 0)?", options: ["L", "2^L", "2*L", "2^(L-1)"], answer: 1, explanation: "The number of nodes doubles at each level. At level 0 there is 1 node (2^0), at level 1 there are 2 nodes (2^1), etc." },
+        { q: "If a binary tree has height 'h', what is the maximum number of nodes it can have? (root height 0)", options: ["2^h - 1", "2^(h+1) - 1", "h^2", "2*h"], answer: 1, explanation: "A perfect binary tree of height h contains 2^(h+1) - 1 nodes in total." },
+        { q: "Which notation evaluates operators before operands? (e.g., + A B)", options: ["Infix", "Prefix", "Postfix", "Mixfix"], answer: 1, explanation: "In Prefix notation (Polish notation), the operator is placed before the operands." },
+        { q: "Which notation evaluates operators after operands? (e.g., A B +)", options: ["Infix", "Prefix", "Postfix", "Mixfix"], answer: 2, explanation: "In Postfix notation (Reverse Polish notation), the operator is placed after the operands, which is easily evaluated using a stack." },
+        { q: "Which data structure is typically used to evaluate postfix expressions?", options: ["Queue", "Tree", "Stack", "Graph"], answer: 2, explanation: "A Stack is used: operands are pushed, and when an operator is encountered, the top two operands are popped and evaluated." },
+        { q: "What is a deque?", options: ["A queue that supports insertion and deletion at both ends", "A queue with double capacity", "A queue that cannot be emptied", "A priority queue"], answer: 0, explanation: "Deque (Double-Ended Queue) allows pushing and popping from both the front and the back efficiently." },
+        { q: "Which algorithm solves the N-Queens problem?", options: ["Greedy", "Dynamic Programming", "Backtracking", "Divide and Conquer"], answer: 2, explanation: "The N-Queens problem explores paths and undoes choices (backtracks) when it hits a dead end." },
+        { q: "What is the time complexity of pushing an element onto a stack?", options: ["O(1)", "O(n)", "O(log n)", "O(n^2)"], answer: 0, explanation: "Pushing an element simply adds it to the top of the stack, which is an O(1) constant time operation." },
+        { q: "What is the time complexity of popping an element from a stack?", options: ["O(1)", "O(n)", "O(log n)", "O(n^2)"], answer: 0, explanation: "Popping an element removes the top item, requiring no shifting of elements, hence O(1) time." },
+        { q: "In a graph, the degree of a vertex is...", options: ["The number of edges incident to the vertex", "The number of vertices connected to it", "The weight of the vertex", "Both A and B"], answer: 3, explanation: "The degree of a vertex in an undirected graph is the number of edges connected to it, which also equals the number of connected vertices." },
+        { q: "A graph with no cycles is called?", options: ["Cyclic graph", "Acyclic graph", "Complete graph", "Bipartite graph"], answer: 1, explanation: "An acyclic graph is a graph that does not contain any cycles (e.g., a Tree is a connected acyclic graph)." },
+        { q: "What is a topological sort?", options: ["Sorting numbers in an array", "A linear ordering of vertices in a Directed Acyclic Graph (DAG)", "Sorting edges by weight", "A tree traversal"], answer: 1, explanation: "Topological sorting orders vertices such that for every directed edge U -> V, vertex U comes before V in the ordering." },
+        { q: "Can topological sort be performed on a graph with cycles?", options: ["Yes", "No", "Only if it's undirected", "Only if weights are positive"], answer: 1, explanation: "No, topological sort requires the graph to be a Directed Acyclic Graph (DAG). Cycles make linear dependency ordering impossible." },
+        { q: "Which data structure is used in implementing recursion?", options: ["Queue", "Linked List", "Stack", "Tree"], answer: 2, explanation: "The OS uses a Call Stack to keep track of function calls, parameters, and return addresses during recursion." },
+        { q: "If a function calls itself, it is known as...", options: ["Iteration", "Recursion", "Backtracking", "Dynamic Programming"], answer: 1, explanation: "Recursion is the process in which a function calls itself directly or indirectly to solve a smaller instance of the same problem." },
+        { q: "The condition that stops a recursive function is called?", options: ["Stop condition", "Base case", "End case", "Final state"], answer: 1, explanation: "The Base Case is the condition that terminates the recursive calls and prevents infinite loops." },
+        { q: "What happens if there is no base case in a recursive function?", options: ["It runs once", "It causes a compiler error", "It causes infinite recursion (Stack Overflow)", "It returns 0"], answer: 2, explanation: "Without a base case, the function calls itself indefinitely, eventually exhausting the memory limit (Stack Overflow)." },
+        { q: "What is a doubly linked list?", options: ["A list with two heads", "A list where each node has pointers to both previous and next nodes", "A list with two data fields", "A circular list"], answer: 1, explanation: "In a Doubly Linked List, each node contains a reference to the next node as well as the previous node." },
+        { q: "What is the advantage of a doubly linked list over a singly linked list?", options: ["Requires less memory", "Can be traversed in both directions", "Faster element access by index", "Simpler to implement"], answer: 1, explanation: "Because of the 'prev' pointer, you can easily traverse the list backward as well as forward." },
+        { q: "How do you find the middle of a linked list in one pass?", options: ["Count the nodes", "Use two pointers: one moving 1 step, another moving 2 steps (Tortoise and Hare)", "Use a hash table", "It's not possible in one pass"], answer: 1, explanation: "The slow pointer moves 1 step, the fast pointer moves 2 steps. When the fast pointer reaches the end, the slow pointer is at the middle." },
+        { q: "What does Floyd's Cycle-Finding Algorithm detect?", options: ["Shortest path in a graph", "A cycle in a linked list", "A duplicate element in an array", "The maximum element in a heap"], answer: 1, explanation: "Floyd's Tortoise and Hare algorithm detects loops/cycles in a linked list by checking if the fast and slow pointers meet." },
+        { q: "Which of the following is an application of a Queue?", options: ["Function calls", "Undo mechanism in editors", "CPU task scheduling", "Evaluating expressions"], answer: 2, explanation: "Queues (FIFO) are heavily used in operating systems for scheduling processes and handling requests." },
+        { q: "Which of the following is an application of a Stack?", options: ["Print spooling", "Breadth First Search", "Balancing parenthesis", "Network routing"], answer: 2, explanation: "Stacks (LIFO) are perfect for verifying if parentheses are properly opened and closed." },
+        { q: "What is the time complexity to search an element in an unsorted array?", options: ["O(log n)", "O(1)", "O(n)", "O(n log n)"], answer: 2, explanation: "In an unsorted array, you must check each element one by one (Linear Search), taking O(n) time." },
+        { q: "What is the space complexity of an iterative binary search?", options: ["O(n)", "O(log n)", "O(1)", "O(n^2)"], answer: 2, explanation: "Iterative binary search only uses a few pointers (low, high, mid), so it takes O(1) auxiliary space." },
+        { q: "What is the space complexity of a recursive binary search?", options: ["O(n)", "O(log n) due to call stack", "O(1)", "O(n^2)"], answer: 1, explanation: "Recursive binary search requires O(log n) space because it adds a new frame to the call stack for each halving step." },
+        { q: "What is the balance factor of an AVL tree node?", options: ["Height of left subtree + Height of right subtree", "Height of right subtree - Height of left subtree", "Number of left children - right children", "Total nodes in left subtree - right subtree"], answer: 1, explanation: "The balance factor is calculated as (Height of Left Subtree - Height of Right Subtree) or vice versa." },
+        { q: "In an AVL tree, the balance factor of any node must be...", options: ["0, 1, or 2", "-1, 0, or 1", "Any integer", "Positive integers only"], answer: 1, explanation: "To remain balanced, the absolute difference in heights of the left and right subtrees must not exceed 1." },
+        { q: "What type of rotation is needed when a node is inserted into the right subtree of the right child in an AVL tree?", options: ["Right Rotation", "Left Rotation", "Left-Right Rotation", "Right-Left Rotation"], answer: 1, explanation: "This is a Right-Right (RR) heavy case, which is fixed using a single Left Rotation." },
+        { q: "What is a Red-Black Tree?", options: ["A type of graph", "A self-balancing binary search tree", "A tree with red and black nodes strictly alternating", "A binary heap"], answer: 1, explanation: "A Red-Black tree is a self-balancing BST where each node contains an extra bit for color to ensure O(log n) operations." },
+        { q: "Which tree guarantees O(log n) time complexity for search, insert, and delete?", options: ["Binary Tree", "Binary Search Tree", "AVL Tree", "Both B and C"], answer: 2, explanation: "A normal BST can skew to O(n). An AVL Tree guarantees O(log n) by keeping the tree strictly balanced." },
+        { q: "What is the primary use of a Trie (Prefix Tree)?", options: ["Sorting numbers", "Finding shortest path", "Efficient retrieval of strings (e.g., autocomplete)", "Storing graph edges"], answer: 2, explanation: "Tries are heavily used for dictionary-like applications, such as auto-completion and spell checking." },
+        { q: "In a Trie, edges or nodes represent...", options: ["Numbers", "Characters", "Weights", "Pointers to trees"], answer: 1, explanation: "In a Trie, each node represents a single character of a string, allowing paths to form complete words." },
+        { q: "What is the time complexity of searching a word of length 'L' in a Trie?", options: ["O(L)", "O(N) where N is total words", "O(log N)", "O(L * N)"], answer: 0, explanation: "The search time only depends on the length of the word (L), not on the number of words stored in the Trie." },
+        { q: "Which pattern matching algorithm uses a prefix table (LPS array)?", options: ["Naive Algorithm", "Rabin-Karp", "KMP (Knuth-Morris-Pratt)", "Boyer-Moore"], answer: 2, explanation: "KMP uses a Longest Prefix Suffix (LPS) array to skip redundant comparisons during string matching." },
+        { q: "Which algorithm uses hashing for string matching?", options: ["Naive Algorithm", "Rabin-Karp", "KMP", "Boyer-Moore"], answer: 1, explanation: "The Rabin-Karp algorithm calculates a hash value for the pattern and substrings of the text to quickly find matches." },
+        { q: "What is the time complexity of the Naive string matching algorithm in the worst case?", options: ["O(N+M)", "O(N*M)", "O(N)", "O(M)"], answer: 1, explanation: "If there are many partial matches, the naive approach compares M characters N times, resulting in O(N*M)." },
+        { q: "What is the time complexity of building a Max-Heap from an unsorted array?", options: ["O(n log n)", "O(n^2)", "O(n)", "O(log n)"], answer: 2, explanation: "Using the optimized bottom-up 'heapify' process, building a heap takes strictly O(n) time." },
+        { q: "Which data structure is used to implement Disjoint-Set (Union-Find)?", options: ["Array / Tree", "Stack", "Queue", "Linked List"], answer: 0, explanation: "Disjoint-Sets are usually implemented as trees stored inside an array to track parent relationships." },
+        { q: "What optimization technique makes Union-Find very fast?", options: ["Path Compression", "Union by Rank", "Both A and B", "Hashing"], answer: 2, explanation: "Path Compression flattens the tree, and Union by Rank keeps it shallow, bringing the time complexity near O(1)." },
+        { q: "What is the Ackermann function related to?", options: ["Sorting", "Time complexity of operations in Disjoint-Set", "Graph traversal", "Hashing"], answer: 1, explanation: "With Path Compression and Union by Rank, Union-Find operations run in Inverse Ackermann time, which is practically constant." },
+        { q: "What is a B-Tree?", options: ["A self-balancing binary search tree", "A self-balancing search tree designed for disk storage with multiple keys per node", "A boolean tree", "A basic tree"], answer: 1, explanation: "B-Trees allow nodes with multiple children and keys, minimizing disk I/O reads, making them ideal for databases." },
+        { q: "Where are B-Trees commonly used?", options: ["Memory management", "Databases and File Systems", "Network routing", "Image processing"], answer: 1, explanation: "Due to their optimized block-reading structure, B-Trees and B+Trees are the standard indexing structure in Databases." },
+        { q: "What is a segment tree used for?", options: ["Sorting arrays", "Finding connected components", "Answering range queries (e.g., sum, min) and updating elements efficiently", "String matching"], answer: 2, explanation: "Segment Trees are used for fast O(log n) range queries and point updates in an array." },
+        { q: "What is the time complexity to query a range sum in a Segment Tree?", options: ["O(n)", "O(log n)", "O(1)", "O(n log n)"], answer: 1, explanation: "Traversing the tree to find overlapping segments takes O(log n) time." },
+        { q: "What is Fenwick Tree also known as?", options: ["Binary Indexed Tree (BIT)", "AVL Tree", "Segment Tree", "Red-Black Tree"], answer: 0, explanation: "A Fenwick Tree is also called a Binary Indexed Tree, which is a space-efficient alternative to Segment Trees." },
+        { q: "Which data structure is best for LRU (Least Recently Used) Cache implementation?", options: ["Array and Hash Map", "Hash Map and Doubly Linked List", "Queue and Stack", "Binary Tree and Array"], answer: 1, explanation: "A Hash Map provides O(1) access to items, while a Doubly Linked List maintains the access order to remove the least recently used item in O(1)." },
+        { q: "What is 'Big O' notation?", options: ["A measure of precise execution time", "A theoretical measure of the execution of an algorithm, usually the worst-case time or space", "A measure of best-case time", "A programming language feature"], answer: 1, explanation: "Big O notation describes the upper bound of the complexity, representing the worst-case scenario." },
+        { q: "Which complexity represents a linear time complexity?", options: ["O(1)", "O(n^2)", "O(n)", "O(log n)"], answer: 2, explanation: "O(n) implies that the execution time scales linearly directly in proportion with the size of the input data." },
+        { q: "Which complexity represents a constant time complexity?", options: ["O(1)", "O(n)", "O(n log n)", "O(log n)"], answer: 0, explanation: "O(1) means the algorithm will always execute in the same time, regardless of the size of the input." },
+        { q: "If an algorithm divides the problem size by 2 at each step, its time complexity is usually...", options: ["O(n)", "O(n^2)", "O(log n)", "O(2^n)"], answer: 2, explanation: "Repeatedly dividing the problem space in half (like Binary Search) results in a Logarithmic O(log n) time complexity." }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const currentQ = quizData[currentIndex];
+
+        document.getElementById('questionProgress').innerText = `Question ${currentIndex + 1}/${quizData.length}`;
+        document.getElementById('questionText').innerText = currentQ.q;
+        
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('explanationBox').style.display = 'none';
+
+        const optionsGrid = document.getElementById('optionsGrid');
+        optionsGrid.innerHTML = '';
+
+        currentQ.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span>${String.fromCharCode(65 + index)}. ${opt}</span>`;
+            btn.onclick = () => checkAnswer(index, currentQ.answer, btn);
+            optionsGrid.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected, correct, selectedBtn) {
+        const allButtons = document.querySelectorAll('.option-btn');
+        
+        allButtons.forEach((btn, idx) => {
+            btn.disabled = true; 
+            if(idx === correct) {
+                btn.classList.add('correct'); 
+            }
+        });
+
+        if (selected === correct) {
+            score += 10;
+            document.getElementById('scoreText').innerText = score;
+        } else {
+            selectedBtn.classList.add('wrong');
+        }
+
+        const currentQ = quizData[currentIndex];
+        const expBox = document.getElementById('explanationBox');
+        expBox.innerHTML = `<strong>💡 Explanation:</strong> ${currentQ.explanation}`;
+        expBox.style.display = 'block';
+
+        document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentIndex < quizData.length - 1) {
+            currentIndex++;
+            loadQuestion();
+        } else {
+            showScoreScreen();
+        }
+    }
+
+    function showScoreScreen() {
+        document.getElementById('quizCard').innerHTML = `
+            <div style="text-align:center; padding: 20px 10px;">
+                <h2 style="font-size: 2rem; margin-bottom: 10px;">🎉 DSA Quiz Completed!</h2>
+                <p style="font-family:var(--mono); font-size: 1.1rem; color: var(--muted); margin-bottom: 20px;">
+                    Your Final Score: <strong style="color: var(--ink); font-size: 1.5rem;">${score} / ${quizData.length * 10}</strong>
+                </p>
+                
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;">Enter your name to generate Certificate:</p>
+                    <input type="text" id="userNameInput" class="input-name" placeholder="Your Full Name" />
+                    <br/>
+                    <button class="btn-action" onclick="generateCertificate()" style="font-size: 0.9rem; padding: 10px 20px;">🎓 Get Certificate</button>
+                </div>
+
+                <button class="btn-action" onclick="restartQuiz()" style="font-size: 0.8rem; padding: 8px 16px; background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;">Try Again ↺</button>
+            </div>
+        `;
+    }
+
+    function generateCertificate() {
+        const userName = document.getElementById('userNameInput').value.trim() || "Anonymous Programmer";
+        const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const percentage = ((score / (quizData.length * 10)) * 100).toFixed(0);
+
+        document.getElementById('quizCard').innerHTML = `
+            <div id="certificateArea" class="certificate-card">
+                <div class="cert-title">Certificate of Completion</div>
+                <div class="cert-subtitle">DATA STRUCTURES & ALGORITHMS MASTERY QUIZ</div>
+                
+                <p style="margin-top: 15px; color: var(--muted);">This is proudly presented to</p>
+                <div class="user-name">${userName}</div>
+                
+                <p class="cert-text">
+                    For successfully completing the 100-Question DSA Assessment with a total score of 
+                    <strong>${score} points (${percentage}%)</strong>.
+                </p>
+
+                <div class="cert-footer">
+                    <div>
+                        <strong>Date:</strong> ${today}
+                    </div>
+                    <div>
+                        <strong style="font-size: 1.1rem;">Vinayak Susar</strong><br/>
+                        <span style="color: var(--muted); font-size: 0.75rem;">Platform Author</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print" style="text-align: center; margin-top: 25px; display: flex; gap: 10px; justify-content: center;">
+                <button class="btn-action" onclick="window.print()">🖨️ Print / Save PDF</button>
+                <button class="btn-action" onclick="restartQuiz()" style="background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;">Restart Quiz ↺</button>
+            </div>
+        `;
+    }
+
+    function restartQuiz() {
+        currentIndex = 0;
+        score = 0;
+        document.getElementById('scoreText').innerText = score;
+        
+        document.getElementById('quizCard').innerHTML = `
+            <div class="quiz-header">
+                <span id="quizTopic">Topic: Data Structures & Algorithms</span>
+                <span id="questionProgress"></span>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="explanation-box" id="explanationBox"></div>
+            <div class="controls">
+                <div class="score-board">Score: <span id="scoreText">0</span></div>
+                <button class="btn-action" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question ↗</button>
+            </div>
+        `;
+        loadQuestion();
+    }
+
+    // Start Quiz
+    loadQuestion();
+</script>
+
+</body>
+</html>

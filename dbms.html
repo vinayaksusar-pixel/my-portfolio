@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBMS & SQL Mastery Quiz — Vinayak Susar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f4f0e5;
+            --ink: #1d2132;
+            --muted: #686a74;
+            --line: #bab9b5;
+            --lime: #b8f33d;
+            --coral: #ef745e;
+            --sky: #a7d8e6;
+            --mono: "DM Mono", monospace;
+            --sans: "Space Grotesk", sans-serif;
+            --shadow: 6px 6px 0 rgba(29, 33, 50, .13);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Top Bar with Logo and Back Link */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(29, 33, 50, .1);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .brand:hover {
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            color: var(--ink);
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border: 1px solid var(--ink);
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover { 
+            background: var(--coral);
+            color: var(--ink);
+            border-color: var(--coral);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: -.05em;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .quiz-card {
+            background: #faf7ef;
+            border: 1px solid var(--ink);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: var(--paper);
+            border: 1px solid rgba(29, 33, 50, .3);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            border-color: var(--ink);
+            background: var(--lime);
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            background: var(--lime) !important;
+            border-color: var(--ink) !important;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background: var(--coral) !important;
+            color: white !important;
+            border-color: var(--ink) !important;
+        }
+
+        .explanation-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #e6f7ff;
+            border-left: 4px solid #0366d6;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: none; 
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .explanation-box strong {
+            color: #0366d6;
+            font-family: var(--mono);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .controls {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-action {
+            background: var(--ink);
+            color: var(--paper);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--coral);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-action:hover {
+            transform: translate(-2px, -2px);
+        }
+
+        .score-board {
+            font-family: var(--mono);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Certificate Styling */
+        .certificate-card {
+            border: 8px double var(--ink);
+            background: #ffffff;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            margin-top: 20px;
+        }
+        .cert-title {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .cert-subtitle {
+            font-family: var(--mono);
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+        .user-name {
+            font-size: 2.2rem;
+            color: var(--ink);
+            border-bottom: 2px solid var(--ink);
+            display: inline-block;
+            padding: 0 20px 5px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .cert-text {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--line);
+            font-family: var(--mono);
+            font-size: 0.8rem;
+        }
+
+        .input-name {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-family: var(--sans);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificateArea, #certificateArea * { visibility: visible; }
+            #certificateArea { position: absolute; left: 0; top: 0; width: 100%; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Custom Brand Top Bar -->
+    <div class="top-bar">
+        <a class="brand" href="index.html">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 8L20 34L36 8H28L20 21L12 8H4Z" fill="url(#portfolioLogoGrad)"/>
+                <path d="M14 8L20 18L26 8H20H14Z" fill="#000000"/>
+                <defs>
+                    <linearGradient id="portfolioLogoGrad" x1="4" y1="8" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#555555"/>
+                        <stop offset="0.5" stop-color="#333333"/>
+                        <stop offset="1" stop-color="#000000"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>Vinayak</span>
+        </a>
+        <a href="index.html" class="back-link">← Portfolio</a>
+    </div>
+
+    <div class="header">
+        <h1>DBMS & SQL Mastery Quiz 🚀</h1>
+        <p>Test your Database Management & SQL concepts</p>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+        <div class="quiz-header">
+            <span id="quizTopic">Topic: DBMS & SQL</span>
+            <span id="questionProgress">Question 1/100</span>
+        </div>
+
+        <div class="question-text" id="questionText">Loading question...</div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <!-- Explanation Box -->
+        <div class="explanation-box" id="explanationBox"></div>
+
+        <div class="controls">
+            <div class="score-board">Score: <span id="scoreText">0</span></div>
+            <button class="btn-action" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question ↗</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 100 DBMS & SQL Questions with English Explanations
+    const quizData = [
+        { q: "What does DBMS stand for?", options: ["Data Binding Management System", "Database Management System", "Data Bank Management System", "Database Manipulation System"], answer: 1, explanation: "DBMS stands for Database Management System, software designed to store, retrieve, and manage data efficiently." },
+        { q: "What is a database?", options: ["Organized collection of data", "Type of hardware", "Programming language", "Operating System"], answer: 0, explanation: "A database is an organized collection of structured information or data stored electronically in a computer system." },
+        { q: "Who is the 'Father of Relational Database'?", options: ["Dennis Ritchie", "Edgar F. Codd", "Bill Gates", "James Gosling"], answer: 1, explanation: "E.F. Codd proposed the relational model for database management in 1970." },
+        { q: "Which of the following is not a DBMS?", options: ["MySQL", "Oracle", "MongoDB", "Python"], answer: 3, explanation: "Python is a general-purpose programming language, whereas MySQL, Oracle, and MongoDB are database systems." },
+        { q: "What does RDBMS stand for?", options: ["Relational Database Management System", "Record Database Management System", "Relational Data Manipulation System", "Remote Database Management System"], answer: 0, explanation: "RDBMS stands for Relational Database Management System, where data is stored in tabular form with rows and columns." },
+        { q: "Which of the following is a key characteristic of DBMS?", options: ["Data redundancy", "Data isolation", "Data independence", "High maintenance cost"], answer: 2, explanation: "Data independence isolates application programs from changes in how data is structured and stored." },
+        { q: "What is the overall logical structure of a database called?", options: ["Database instance", "Database schema", "Database model", "Data dictionary"], answer: 1, explanation: "A database schema represents the skeleton structure that defines how the database is logically organized." },
+        { q: "The data stored at a particular moment in a database is called?", options: ["Schema", "Instance", "Model", "View"], answer: 1, explanation: "A database instance is the collection of information stored in the database at a specific moment in time." },
+        { q: "Which level of data abstraction describes how data is actually stored in memory?", options: ["Logical Level", "View Level", "Physical Level", "Conceptual Level"], answer: 2, explanation: "The Physical Level (Internal Level) describes low-level data structures and how data is physically stored on disk." },
+        { q: "Which level of data abstraction describes what data is stored and relationships among them?", options: ["Physical Level", "Logical Level", "View Level", "External Level"], answer: 1, explanation: "The Logical Level (Conceptual Level) describes what data the database stores and what relationships exist among those data." },
+        { q: "What does ER model stand for?", options: ["Entity-Relationship model", "Enterprise-Relationship model", "Entity-Record model", "Essential-Relationship model"], answer: 0, explanation: "ER Model stands for Entity-Relationship Model, a high-level conceptual data model used to design database schemas." },
+        { q: "In an ER diagram, an entity is represented by a...", options: ["Circle", "Rectangle", "Diamond", "Ellipse"], answer: 1, explanation: "In ER diagrams, Rectangles represent Entity sets (e.g., Student, Employee)." },
+        { q: "In an ER diagram, attributes are represented by...", options: ["Rectangle", "Diamond", "Ellipse", "Lines"], answer: 2, explanation: "Ellipses (Ovals) represent Attributes (properties of an entity, e.g., Name, Age)." },
+        { q: "In an ER diagram, a relationship is represented by a...", options: ["Rectangle", "Diamond", "Ellipse", "Triangle"], answer: 1, explanation: "Diamonds (Rhombus shapes) represent Relationships connecting different entities." },
+        { q: "What is a 'Tuple' in a relational database?", options: ["A column", "A table", "A single row", "A database"], answer: 2, explanation: "In relational database terminology, a Tuple corresponds to a single row or record in a table." },
+        { q: "What is an 'Attribute' in a relational database?", options: ["A table", "A row", "A column", "A relationship"], answer: 2, explanation: "An Attribute corresponds to a column in a table representing a specific property of the data." },
+        { q: "What is the degree of a relation?", options: ["Number of rows", "Number of columns (attributes)", "Number of tables", "Number of databases"], answer: 1, explanation: "The Degree of a relation is the total number of attributes (columns) present in the table." },
+        { q: "What is the cardinality of a relation?", options: ["Number of columns", "Number of tables", "Number of rows (tuples)", "Number of keys"], answer: 2, explanation: "Cardinality refers to the total number of tuples (rows) currently present in a relation." },
+        { q: "Which key uniquely identifies each record in a table?", options: ["Foreign Key", "Primary Key", "Composite Key", "Alternate Key"], answer: 1, explanation: "A Primary Key uniquely identifies each tuple in a relation and cannot contain NULL values." },
+        { q: "Can a Primary Key contain NULL values?", options: ["Yes", "No", "Depends on the database", "Only if it is a string"], answer: 1, explanation: "A Primary Key constraint implicitly enforces both UNIQUE and NOT NULL properties." },
+        { q: "What is a Candidate Key?", options: ["A key that has NULL values", "A minimal set of attributes that uniquely identifies a tuple", "A key used to link two tables", "A primary key with multiple columns"], answer: 1, explanation: "Candidate Keys are all super keys from which a single Primary Key is selected." },
+        { q: "What is a Super Key?", options: ["Any set of attributes that uniquely identifies a row", "A primary key", "A foreign key", "A key with only one column"], answer: 0, explanation: "A Super Key is any combination of attributes that uniquely identifies a tuple in a table." },
+        { q: "Which key is used to establish a link between two tables?", options: ["Primary Key", "Candidate Key", "Foreign Key", "Super Key"], answer: 2, explanation: "A Foreign Key in one table references the Primary Key of another table to maintain referential integrity." },
+        { q: "What is an Alternate Key?", options: ["A primary key", "A foreign key", "A candidate key that is not selected as the primary key", "A composite key"], answer: 2, explanation: "Candidate keys that were not chosen as the Primary Key are called Alternate Keys." },
+        { q: "What does SQL stand for?", options: ["Structured Question Language", "Structured Query Language", "Strong Query Language", "Standard Query Language"], answer: 1, explanation: "SQL stands for Structured Query Language, used for managing data in relational databases." },
+        { q: "Which of the following is a DDL (Data Definition Language) command?", options: ["SELECT", "INSERT", "CREATE", "UPDATE"], answer: 2, explanation: "DDL commands like CREATE, ALTER, DROP, and TRUNCATE define or modify the database schema." },
+        { q: "Which of the following is a DML (Data Manipulation Language) command?", options: ["DROP", "ALTER", "GRANT", "INSERT"], answer: 3, explanation: "DML commands like INSERT, UPDATE, and DELETE manipulate data stored inside tables." },
+        { q: "Which of the following is a TCL (Transaction Control Language) command?", options: ["COMMIT", "SELECT", "REVOKE", "DELETE"], answer: 0, explanation: "TCL commands like COMMIT, ROLLBACK, and SAVEPOINT manage transactions in a database." },
+        { q: "Which of the following is a DCL (Data Control Language) command?", options: ["TRUNCATE", "GRANT", "ROLLBACK", "UPDATE"], answer: 1, explanation: "DCL commands like GRANT and REVOKE control user permissions and privileges." },
+        { q: "Which command is used to remove a table along with its structure entirely from the database?", options: ["DELETE", "REMOVE", "DROP", "TRUNCATE"], answer: 2, explanation: "DROP TABLE removes the table schema and all its data permanently from the database." },
+        { q: "Which command removes all rows from a table while keeping its structure intact?", options: ["DROP", "DELETE *", "TRUNCATE", "REMOVE"], answer: 2, explanation: "TRUNCATE TABLE quickly removes all tuples from a table without deleting the table schema itself." },
+        { q: "What is the main difference between DELETE and TRUNCATE?", options: ["DELETE is DDL, TRUNCATE is DML", "TRUNCATE can be rolled back, DELETE cannot", "DELETE can use a WHERE clause, TRUNCATE cannot", "There is no difference"], answer: 2, explanation: "DELETE is a DML command that supports WHERE filtering; TRUNCATE is a DDL command that clears the entire table." },
+        { q: "Which clause is used to filter records in a SELECT query?", options: ["GROUP BY", "ORDER BY", "WHERE", "HAVING"], answer: 2, explanation: "The WHERE clause filters rows before any grouping or aggregation takes place." },
+        { q: "Which operator is used to search for a specified pattern in a column?", options: ["BETWEEN", "LIKE", "IN", "="], answer: 1, explanation: "The LIKE operator is used in a WHERE clause to search for a specified pattern in a column using wildcards." },
+        { q: "What does the '%' wildcard represent in the LIKE operator?", options: ["Single character", "Zero, one, or multiple characters", "Exactly one number", "A blank space"], answer: 1, explanation: "The '%' wildcard represents zero, one, or multiple characters (e.g., 'A%' matches 'A', 'Apple', 'Adam')." },
+        { q: "What does the '_' (underscore) wildcard represent in the LIKE operator?", options: ["Zero or multiple characters", "Exactly one single character", "A space", "A number only"], answer: 1, explanation: "The '_' wildcard represents a single character (e.g., 'h_t' matches 'hat', 'hit', 'hot')." },
+        { q: "Which clause is used to sort the result-set?", options: ["SORT BY", "ORDER BY", "GROUP BY", "ALIGN BY"], answer: 1, explanation: "The ORDER BY keyword sorts the records in ascending or descending order." },
+        { q: "By default, ORDER BY sorts the records in which order?", options: ["Descending", "Random", "Ascending", "Alphabetical only"], answer: 2, explanation: "If not specified (ASC or DESC), ORDER BY sorts data in Ascending order by default." },
+        { q: "Which keyword is used to return only distinct (different) values?", options: ["UNIQUE", "DIFFERENT", "DISTINCT", "ONLY"], answer: 2, explanation: "The SELECT DISTINCT statement is used to return only distinct (different/unique) values." },
+        { q: "Which clause is used with aggregate functions to group identical data?", options: ["ORDER BY", "WHERE", "GROUP BY", "HAVING"], answer: 2, explanation: "The GROUP BY statement groups rows that have the same values into summary rows (e.g., count per department)." },
+        { q: "Which clause is used to filter records after a GROUP BY clause?", options: ["WHERE", "ORDER BY", "HAVING", "FILTER"], answer: 2, explanation: "The HAVING clause was added to SQL because the WHERE keyword cannot be used with aggregate functions." },
+        { q: "Which aggregate function returns the total number of rows?", options: ["SUM()", "MAX()", "TOTAL()", "COUNT()"], answer: 3, explanation: "COUNT() returns the number of rows that match specified criteria." },
+        { q: "Which aggregate function returns the average value of a numeric column?", options: ["AVG()", "MEAN()", "SUM()", "AVERAGE()"], answer: 0, explanation: "AVG() returns the average value of a numeric column." },
+        { q: "Which SQL constraint ensures that all values in a column are unique and non-null?", options: ["NOT NULL", "UNIQUE", "PRIMARY KEY", "CHECK"], answer: 2, explanation: "A Primary Key combines UNIQUE and NOT NULL constraints on a column." },
+        { q: "Which SQL constraint ensures a column cannot have a NULL value?", options: ["UNIQUE", "PRIMARY KEY", "NOT NULL", "DEFAULT"], answer: 2, explanation: "The NOT NULL constraint enforces a column to not accept NULL values." },
+        { q: "Which keyword is used to modify existing data in a table?", options: ["ALTER", "UPDATE", "MODIFY", "CHANGE"], answer: 1, explanation: "The UPDATE command is used to modify existing records in a table." },
+        { q: "Which command is used to alter an existing table structure (e.g., adding a column)?", options: ["ADD COLUMN", "ALTER TABLE", "UPDATE TABLE", "MODIFY TABLE"], answer: 1, explanation: "ALTER TABLE is used to add, delete, or modify columns in an existing table." },
+        { q: "What is an SQL Join?", options: ["A way to combine rows from two or more tables based on a related column", "A way to delete tables", "A type of subquery", "A database constraint"], answer: 0, explanation: "A JOIN clause combines rows from two or more tables based on a related column between them." },
+        { q: "Which join returns only rows that have matching values in both tables?", options: ["LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "FULL OUTER JOIN"], answer: 2, explanation: "INNER JOIN selects records that have matching values in both tables." },
+        { q: "Which join returns all rows from the left table, and matched rows from the right table?", options: ["LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "FULL OUTER JOIN"], answer: 0, explanation: "LEFT JOIN (or LEFT OUTER JOIN) returns all records from the left table and matched records from the right table." },
+        { q: "Which join returns all rows when there is a match in either left or right table?", options: ["INNER JOIN", "LEFT JOIN", "CROSS JOIN", "FULL OUTER JOIN"], answer: 3, explanation: "FULL OUTER JOIN returns all records when there is a match in left or right table records." },
+        { q: "What is a CROSS JOIN?", options: ["Returns matching rows", "Returns the Cartesian product of rows from both tables", "Returns non-matching rows", "Returns rows with NULLs"], answer: 1, explanation: "A CROSS JOIN produces a Cartesian product (M x N rows) combining every row of the first table with every row of the second." },
+        { q: "What is a SELF JOIN?", options: ["A join between two different databases", "A join that combines three tables", "A regular join, but the table is joined with itself", "A join without a condition"], answer: 2, explanation: "A Self Join allows a table to be joined with itself (useful for hierarchical data like Employee-Manager relationships)." },
+        { q: "What is a Subquery in SQL?", options: ["A query outside a query", "A query nested inside another query", "A query that joins tables", "A query that fails"], answer: 1, explanation: "A Subquery (Inner query) is an SQL query nested inside a larger query like SELECT, INSERT, UPDATE, or DELETE." },
+        { q: "What is a View in SQL?", options: ["A physical table stored on disk", "A virtual table based on the result-set of an SQL statement", "A stored procedure", "An index"], answer: 1, explanation: "A View is a virtual table that presents data from one or more underlying physical tables." },
+        { q: "Does a standard SQL View store data physically on disk?", options: ["Yes", "No", "Depends on the database", "Only if indexed"], answer: 1, explanation: "A standard View does not store physical data; it dynamically fetches data from base tables whenever queried." },
+        { q: "What is an Index in a database?", options: ["A primary key", "A structure that improves data retrieval speed", "A backup of the table", "A constraint"], answer: 1, explanation: "An Index creates a fast lookup structure (usually B-Tree) to retrieve rows without scanning the entire table." },
+        { q: "What is a disadvantage of having too many indexes on a table?", options: ["Slows down SELECT queries", "Slows down INSERT, UPDATE, and DELETE operations", "Consumes less memory", "There is no disadvantage"], answer: 1, explanation: "Every time data is inserted or updated, the index structures must also be updated, slowing down DML writes." },
+        { q: "What is Normalization?", options: ["Adding redundant data", "Organizing data to reduce redundancy and improve data integrity", "Process of backing up data", "Joining tables"], answer: 1, explanation: "Normalization systematically organizes database tables to minimize duplicate data and eliminate anomalies." },
+        { q: "What is the primary requirement for First Normal Form (1NF)?", options: ["Remove partial dependency", "Remove transitive dependency", "Ensure columns contain atomic (indivisible) values", "Ensure BCNF"], answer: 2, explanation: "1NF requires that each column contain atomic (single) values and that no repeating groups exist." },
+        { q: "When is a relation in Second Normal Form (2NF)?", options: ["When it is in 1NF and has no partial dependency", "When it has no transitive dependency", "When it has atomic values", "When every determinant is a candidate key"], answer: 0, explanation: "2NF requires the relation to be in 1NF and ensuring that all non-prime attributes fully depend on the entire candidate key." },
+        { q: "What is Partial Dependency?", options: ["A non-prime attribute depends on only a part of a composite candidate key", "A prime attribute depends on a non-prime attribute", "Two primary keys depend on each other", "None of the above"], answer: 0, explanation: "Partial dependency occurs when a non-key attribute depends on a proper subset of a composite primary key." },
+        { q: "When is a relation in Third Normal Form (3NF)?", options: ["When it is in 2NF and has no partial dependency", "When it is in 2NF and has no transitive dependency", "When it has only one column", "When it has no primary key"], answer: 1, explanation: "3NF requires the table to be in 2NF and eliminates transitive functional dependencies." },
+        { q: "What is Transitive Dependency?", options: ["A depends on B, B depends on C, so A depends on C", "When a non-prime attribute depends on another non-prime attribute", "Both A and B", "None of the above"], answer: 2, explanation: "Transitive dependency happens when a non-prime attribute depends on another non-prime attribute rather than a candidate key." },
+        { q: "What does BCNF stand for?", options: ["Basic Codd Normal Form", "Boyce-Codd Normal Form", "Binary Codd Normal Form", "Base Codd Normal Form"], answer: 1, explanation: "Boyce-Codd Normal Form (BCNF) is an advanced 3.5NF where for every functional dependency X -> Y, X must be a super key." },
+        { q: "Which normal form is strictly stronger than 3NF?", options: ["1NF", "2NF", "BCNF", "0NF"], answer: 2, explanation: "BCNF is a stricter version of 3NF that addresses certain anomalies not handled by 3NF." },
+        { q: "What is Denormalization?", options: ["Process of removing redundancy", "Process of intentionally adding redundant data to optimize read query performance", "Process of deleting tables", "Process of indexing"], answer: 1, explanation: "Denormalization combines tables to avoid costly JOINs, prioritizing read performance over storage efficiency." },
+        { q: "What does ACID stand for in DBMS?", options: ["Atomicity, Consistency, Isolation, Durability", "Accuracy, Consistency, Isolation, Dependency", "Atomicity, Concurrency, Isolation, Durability", "Atomicity, Consistency, Integrity, Durability"], answer: 0, explanation: "ACID properties ensure reliable processing of database transactions." },
+        { q: "Which ACID property ensures that a transaction completes entirely or not at all (All or Nothing)?", options: ["Atomicity", "Consistency", "Isolation", "Durability"], answer: 0, explanation: "Atomicity guarantees that if any statement in a transaction fails, the entire transaction is aborted and rolled back." },
+        { q: "Which ACID property ensures that concurrent execution of transactions leaves the database in a valid state?", options: ["Atomicity", "Consistency", "Isolation", "Durability"], answer: 2, explanation: "Isolation ensures that uncommitted changes made by one transaction are invisible to other concurrent transactions." },
+        { q: "Which ACID property guarantees that committed changes persist even after a system crash?", options: ["Atomicity", "Consistency", "Isolation", "Durability"], answer: 3, explanation: "Durability ensures that once a transaction commits, its effects survive hardware failures or crashes." },
+        { q: "What is a Transaction in DBMS?", options: ["A single database table", "A logical unit of work executed on a database", "A backup process", "An error in query"], answer: 1, explanation: "A transaction is a sequence of database operations treated as a single logical unit of work." },
+        { q: "Which command permanently saves changes made during a transaction?", options: ["SAVE", "ROLLBACK", "COMMIT", "UPDATE"], answer: 2, explanation: "COMMIT saves all transaction updates permanently into the database." },
+        { q: "Which command undoes changes made by an uncommitted transaction?", options: ["UNDO", "DELETE", "COMMIT", "ROLLBACK"], answer: 3, explanation: "ROLLBACK restores the database state back to the last committed state or savepoint." },
+        { q: "What is a Deadlock in DBMS?", options: ["When a query takes too long", "A situation where two or more transactions are waiting indefinitely for each other to release locks", "When the database crashes", "When a table is dropped"], answer: 1, explanation: "A deadlock occurs when transaction T1 holds a lock on resource A and waits for B, while T2 holds B and waits for A." },
+        { q: "Which technique is commonly used to handle deadlocks in DBMS?", options: ["Deadlock Prevention", "Deadlock Avoidance", "Deadlock Detection and Recovery", "All of the above"], answer: 3, explanation: "DBMS platforms employ prevention, avoidance, or detection algorithms (like wait-for graphs) to manage deadlocks." },
+        { q: "What is a Trigger in SQL?", options: ["A procedural block executed automatically in response to specified database events", "A constraint", "An index", "A physical table"], answer: 0, explanation: "A Trigger automatically fires before or after an INSERT, UPDATE, or DELETE operation occurs on a table." },
+        { q: "Which operator combines the result-set of two or more SELECT queries into a single distinct list?", options: ["JOIN", "UNION", "COMBINE", "MERGE"], answer: 1, explanation: "The UNION operator combines rows from multiple SELECT queries and automatically removes duplicates." },
+        { q: "What is the main difference between UNION and UNION ALL?", options: ["UNION allows duplicates, UNION ALL removes them", "UNION removes duplicates, UNION ALL keeps duplicates", "There is no difference", "UNION is faster"], answer: 1, explanation: "UNION removes duplicate rows from the combined result, while UNION ALL retains all duplicates (making it faster)." },
+        { q: "Which function returns the maximum value in a column?", options: ["TOP()", "HIGHEST()", "MAX()", "UPPER()"], answer: 2, explanation: "The MAX() function returns the maximum value among the selected records." },
+        { q: "Which command alters the structure of an existing table?", options: ["UPDATE", "ALTER TABLE", "MODIFY TABLE", "CHANGE TABLE"], answer: 1, explanation: "ALTER TABLE modifies existing table columns, constraints, or data types." },
+        { q: "How do you select all columns from a table named 'Persons'?", options: ["SELECT * FROM Persons;", "SELECT Persons;", "EXTRACT * FROM Persons;", "GET all FROM Persons;"], answer: 0, explanation: "The asterisk (*) wildcard is used in SQL to select all attributes/columns from a relation." },
+        { q: "Which SQL statement is used to create a new database?", options: ["CREATE DB", "NEW DATABASE", "CREATE DATABASE", "ADD DATABASE"], answer: 2, explanation: "CREATE DATABASE database_name creates a new empty database." },
+        { q: "What is Data Integrity?", options: ["Hiding data from unauthorized users", "Ensuring the accuracy, consistency, and reliability of data", "Backing up data", "Encrypting data"], answer: 1, explanation: "Data Integrity refers to maintaining the overall accuracy and consistency of data across its lifecycle." },
+        { q: "Which of the following is NOT an SQL constraint?", options: ["PRIMARY KEY", "FOREIGN KEY", "UNIQUE", "ALTER"], answer: 3, explanation: "ALTER is a DDL command, not a table constraint like PRIMARY KEY or UNIQUE." },
+        { q: "What is the purpose of the IN operator?", options: ["To replace the = operator for multiple values", "To specify multiple values in a WHERE clause", "Both A and B", "To insert data"], answer: 2, explanation: "The IN operator allows you to easily specify multiple values in a WHERE clause (acting as shorthand for multiple OR conditions)." },
+        { q: "What is a Stored Procedure?", options: ["A table that stores procedures", "A prepared SQL code segment that can be saved and reused", "A constraint", "A trigger"], answer: 1, explanation: "A Stored Procedure is a compiled set of SQL statements stored on the server that can be executed repeatedly." },
+        { q: "Which SQL statement inserts new rows into a table?", options: ["ADD RECORD", "INSERT INTO", "ADD INTO", "INSERT NEW"], answer: 1, explanation: "The INSERT INTO statement is used to insert new records into a table." },
+        { q: "How do you select records where the value of 'FirstName' starts with 'a'?", options: ["SELECT * FROM table WHERE FirstName LIKE '%a'", "SELECT * FROM table WHERE FirstName LIKE 'a%'", "SELECT * FROM table WHERE FirstName='a'", "SELECT * FROM table WHERE FirstName='a%'"], answer: 1, explanation: "The pattern 'a%' matches any string starting with 'a' followed by any number of characters." },
+        { q: "What is a Data Dictionary?", options: ["A dictionary of SQL commands", "A repository containing metadata (data about data)", "A list of database users", "A backup file"], answer: 1, explanation: "A Data Dictionary stores metadata describing database structure, schemas, indexes, keys, and user privileges." },
+        { q: "What is a Composite Key?", options: ["A primary key with only one column", "A primary key consisting of two or more attributes", "A foreign key", "A candidate key"], answer: 1, explanation: "A Composite Key uses two or more columns together to uniquely identify a tuple." },
+        { q: "Which command grants user access privileges to a database?", options: ["ALLOW", "GRANT", "PERMIT", "AUTHORIZE"], answer: 1, explanation: "GRANT gives security privileges and access permissions to database users." },
+        { q: "Which command revokes user access privileges from a database?", options: ["DENY", "REVOKE", "REMOVE", "TAKEBACK"], answer: 1, explanation: "REVOKE removes previously granted privileges from a user." },
+        { q: "What is a Data Warehouse?", options: ["A large central repository of data collected from multiple source systems", "A small relational database", "A single database table", "A server backup"], answer: 0, explanation: "Data Warehouses centralize historical data from multiple operational databases for analysis and business intelligence." },
+        { q: "What does NoSQL stand for?", options: ["No SQL Allowed", "Not Only SQL", "Non-Structured Query Language", "No Standard Query Language"], answer: 1, explanation: "NoSQL stands for 'Not Only SQL', representing non-relational database systems designed for unstructured or high-scale data." },
+        { q: "Which of the following is a document-oriented NoSQL database?", options: ["MySQL", "Oracle", "MongoDB", "PostgreSQL"], answer: 2, explanation: "MongoDB stores data in flexible JSON-like documents rather than traditional tables." },
+        { q: "What is Data Mining?", options: ["Deleting old data", "Extracting usable patterns and trends from large datasets", "Backing up data", "Writing queries"], answer: 1, explanation: "Data mining analyzes large datasets to uncover hidden patterns, correlations, and trends." },
+        { q: "What does NULL represent in SQL?", options: ["Zero", "A blank space", "An unknown or missing value", "An error"], answer: 2, explanation: "NULL indicates the absence of a value or an unknown value; it is not equal to zero or a blank string." },
+        { q: "Which function returns the current date and time in MySQL?", options: ["NOW()", "CURRENT_TIME()", "TODAY()", "DATETIME()"], answer: 0, explanation: "The NOW() function in MySQL returns the current date and time." },
+        { q: "Which operator tests whether a value falls within a given range?", options: ["IN", "BETWEEN", "LIKE", "EXISTS"], answer: 1, explanation: "The BETWEEN operator selects values within a given range (inclusive)." }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const currentQ = quizData[currentIndex];
+
+        document.getElementById('questionProgress').innerText = `Question ${currentIndex + 1}/${quizData.length}`;
+        document.getElementById('questionText').innerText = currentQ.q;
+        
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('explanationBox').style.display = 'none';
+
+        const optionsGrid = document.getElementById('optionsGrid');
+        optionsGrid.innerHTML = '';
+
+        currentQ.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span>${String.fromCharCode(65 + index)}. ${opt}</span>`;
+            btn.onclick = () => checkAnswer(index, currentQ.answer, btn);
+            optionsGrid.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected, correct, selectedBtn) {
+        const allButtons = document.querySelectorAll('.option-btn');
+        
+        allButtons.forEach((btn, idx) => {
+            btn.disabled = true; 
+            if(idx === correct) {
+                btn.classList.add('correct'); 
+            }
+        });
+
+        if (selected === correct) {
+            score += 10;
+            document.getElementById('scoreText').innerText = score;
+        } else {
+            selectedBtn.classList.add('wrong');
+        }
+
+        const currentQ = quizData[currentIndex];
+        const expBox = document.getElementById('explanationBox');
+        expBox.innerHTML = `<strong>💡 Explanation:</strong> ${currentQ.explanation}`;
+        expBox.style.display = 'block';
+
+        document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentIndex < quizData.length - 1) {
+            currentIndex++;
+            loadQuestion();
+        } else {
+            showScoreScreen();
+        }
+    }
+
+    function showScoreScreen() {
+        document.getElementById('quizCard').innerHTML = `
+            <div style="text-align:center; padding: 20px 10px;">
+                <h2 style="font-size: 2rem; margin-bottom: 10px;">🎉 DBMS Quiz Completed!</h2>
+                <p style="font-family:var(--mono); font-size: 1.1rem; color: var(--muted); margin-bottom: 20px;">
+                    Your Final Score: <strong style="color: var(--ink); font-size: 1.5rem;">${score} / ${quizData.length * 10}</strong>
+                </p>
+                
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;">Enter your name to generate Certificate:</p>
+                    <input type="text" id="userNameInput" class="input-name" placeholder="Your Full Name" />
+                    <br/>
+                    <button class="btn-action" onclick="generateCertificate()" style="font-size: 0.9rem; padding: 10px 20px;">🎓 Get Certificate</button>
+                </div>
+
+                <button class="btn-action" onclick="restartQuiz()" style="font-size: 0.8rem; padding: 8px 16px; background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;">Try Again ↺</button>
+            </div>
+        `;
+    }
+
+    function generateCertificate() {
+        const userName = document.getElementById('userNameInput').value.trim() || "Anonymous Programmer";
+        const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const percentage = ((score / (quizData.length * 10)) * 100).toFixed(0);
+
+        document.getElementById('quizCard').innerHTML = `
+            <div id="certificateArea" class="certificate-card">
+                <div class="cert-title">Certificate of Completion</div>
+                <div class="cert-subtitle">DBMS & SQL MASTERY QUIZ</div>
+                
+                <p style="margin-top: 15px; color: var(--muted);">This is proudly presented to</p>
+                <div class="user-name">${userName}</div>
+                
+                <p class="cert-text">
+                    For successfully completing the 100-Question DBMS & SQL Assessment with a total score of 
+                    <strong>${score} points (${percentage}%)</strong>.
+                </p>
+
+                <div class="cert-footer">
+                    <div>
+                        <strong>Date:</strong> ${today}
+                    </div>
+                    <div>
+                        <strong style="font-size: 1.1rem;">Vinayak Susar</strong><br/>
+                        <span style="color: var(--muted); font-size: 0.75rem;">Platform Author</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print" style="text-align: center; margin-top: 25px; display: flex; gap: 10px; justify-content: center;">
+                <button class="btn-action" onclick="window.print()">🖨️ Print / Save PDF</button>
+                <button class="btn-action" onclick="restartQuiz()" style="background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none;">Restart Quiz ↺</button>
+            </div>
+        `;
+    }
+
+    function restartQuiz() {
+        currentIndex = 0;
+        score = 0;
+        document.getElementById('scoreText').innerText = score;
+        
+        document.getElementById('quizCard').innerHTML = `
+            <div class="quiz-header">
+                <span id="quizTopic">Topic: DBMS & SQL</span>
+                <span id="questionProgress"></span>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="explanation-box" id="explanationBox"></div>
+            <div class="controls">
+                <div class="score-board">Score: <span id="scoreText">0</span></div>
+                <button class="btn-action" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question ↗</button>
+            </div>
+        `;
+        loadQuestion();
+    }
+
+    // Start Quiz
+    loadQuestion();
+</script>
+
+</body>
+</html>
